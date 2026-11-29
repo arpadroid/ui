@@ -3,7 +3,7 @@
     z-index: 100;
     flex-direction: column;
     min-width: 11.875rem;
-    max-height: 16.9375rem;
+    max-height: calc(var(--input-height) * 5 + 0.75rem);
     overflow: auto;
     overflow-x: hidden;
     background-color: var(--color-background);
@@ -50,7 +50,6 @@
         justify-content: space-between;
         width: 100%;
         height: var(--input-height);
-        height: 3.5rem;
         padding: 0 var(--input-padding);
         font-family: var(--primary-font);
         font-size: 0.9rem;
