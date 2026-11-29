@@ -58,7 +58,7 @@ export const Test = {
         });
 
         await step('Calls expected handlers', async () => {
-            const cta1 = canvas.getByRole('button', { name: 'CTA 1' });
+            const cta1 = await waitFor(() => canvas.getByRole('button', { name: 'CTA 1' }));
             expect(cta1).toBeInTheDocument();
             await userEvent.click(cta1);
             await waitFor(() => {

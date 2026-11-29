@@ -11,12 +11,11 @@
 
 import { attr, getAttributes, listen, getAttributesWithPrefix } from '@arpadroid/tools';
 import { mergeObjects, renderNode, attrString, dashedToCamel } from '@arpadroid/tools';
-import { findChildrenByAttribute } from '../helper/arpaElementLocator.helper';
 import { hasContent } from '../helper/arpaElement.helper';
 import { evaluateProp } from './arpaElementProps.helper';
 
 //////////////////////////////////
-// #region Template Processing
+// #region HTML Parsing
 //////////////////////////////////
 
 /**
@@ -172,54 +171,6 @@ function getTemplateAttributeMatch(template, lastIndex, equalsIndex) {
 }
 
 /**
- * Applies an event listener for a template attribute.
- * @param {ArpaElement | undefined} element
- * @param {string} attr
- * @param {string} value
- * @param {(event: Event) => void | null} fn
- */
-export async function applyTemplateListener(element, attr, value, fn) {
-    if (!element || typeof fn !== 'function') return;
-    /** @type {ArpaElementContentNodeType[]} */
-    const eventHandlers = await findChildrenByAttribute(element, attr, value);
-    if (!eventHandlers.length) return;
-    if (attr.startsWith('on-')) {
-        const eventName = attr.replace('on-', '').replace(/-/g, '');
-        listen(eventHandlers, eventName, fn);
-    } else if (attr.startsWith('$on-')) {
-        const eventName = attr.replace('$on-', '').replace(/-/g, '');
-        eventHandlers.forEach(handler => {
-            if ('on' in handler && typeof handler.on === 'function') {
-                handler.on(eventName, fn);
-            }
-        });
-    }
-}
-
-/**
- * Registers an event listener for a template attribute.
- * @param {ArpaElement} element
- * @param {string} attr
- * @param {string} value
- * @returns {ArpaElementListenerPayloadType | null | undefined}
- */
-export function registerTemplateEventListener(element, attr, value) {
-    const fnName = /** @type {keyof ArpaElement} */ (dashedToCamel(value));
-    const fn = element?.[fnName];
-    if (typeof fn !== 'function') return null;
-    const cacheKey = `${attr}:${value}`;
-    if (element.templateListeners && typeof element?.templateListeners?.[cacheKey] === 'undefined') {
-        const bound = fn.bind(element);
-        element.templateListeners[cacheKey] = {
-            fn: bound,
-            attr,
-            value
-        };
-    }
-    return element?.templateListeners?.[cacheKey];
-}
-
-/**
  * Processes a template attribute token.
  * @param {string} template
  * @param {Record<string, unknown>} props
@@ -267,11 +218,100 @@ export function processTemplateAttributes(template, props = {}, element) {
     return result.join('');
 }
 
-// #endregion Template Processing
+// #endregion Parsing
 
-/////////////////////////////////////////////////
-// #region Template Children
-////////////////////////////////////////////////
+////////////////////////
+// #region Listeners
+///////////////////////
+
+/**
+ * @param {ArpaElement} element
+ * @param {string} attr
+ * @param {string} value
+ * @returns {ArpaElementListenerPayloadType | null | undefined}
+ */
+export function registerTemplateEventListener(element, attr, value) {
+    const fnName = /** @type {keyof ArpaElement} */ (dashedToCamel(value));
+    const fn = element?.[fnName];
+    if (typeof fn !== 'function') return null;
+    const cacheKey = `${attr}:${value}`;
+    if (element.templateListeners && typeof element?.templateListeners?.[cacheKey] === 'undefined') {
+        const bound = fn.bind(element);
+        element.templateListeners[cacheKey] = {
+            fn: bound,
+            attr,
+            value
+        };
+    }
+    return element?.templateListeners?.[cacheKey];
+}
+
+/**
+ * @param {ArpaElement} element
+ */
+export async function applyTemplateListeners(element) {
+    await element.onRendered({ patient: true });
+    if (element.innerHTML.trim() === '') return;
+    const listeners = Object.values(element.templateListeners);
+    const selector = listeners
+        .map(({ attr, value }) => `[${CSS.escape(attr)}="{${CSS.escape(value)}}"]`)
+        .join(', ');
+
+    if (!selector) return;
+
+    element.querySelectorAll(selector).forEach(el => {
+        listeners
+            .filter(listener => el.getAttribute(listener.attr) === `{${listener.value}}`)
+            .forEach(async listener => {
+                const children = [el];
+                await processTemplateListenerHandler(el, children);
+                applyTemplateListener(element, listener, children);
+            });
+    });
+}
+
+/**
+ * @param {ArpaElementContentNodeType} child
+ * @param {ArpaElementContentNodeType[]} children
+ */
+export async function processTemplateListenerHandler(child, children) {
+    const eventHandlerSelector = 'getProp' in child && child.getProp('eventHandlerSelector');
+    if (eventHandlerSelector) {
+        'promise' in child && (await child?.promise);
+        const selected = Array.from(child.querySelectorAll(eventHandlerSelector));
+        selected.length && children.push(...selected);
+        children.splice(children.indexOf(child), 1);
+    }
+}
+
+/**
+ * Applies an event listener for a template attribute.
+ * @param {ArpaElement | undefined} element
+ * @param {ArpaElementListenerPayloadType} listener
+ * @param {ArpaElementContentNodeType[]} handlers
+ */
+export async function applyTemplateListener(element, listener, handlers) {
+    const { attr, fn } = listener;
+    if (!element || typeof fn !== 'function') return;
+    if (!handlers.length) return;
+    if (attr.startsWith('on-')) {
+        const eventName = attr.replace('on-', '').replace(/-/g, '');
+        listen(handlers, eventName, fn);
+    } else if (attr.startsWith('$on-')) {
+        const eventName = attr.replace('$on-', '').replace(/-/g, '');
+        handlers.forEach(handler => {
+            if ('on' in handler && typeof handler.on === 'function') {
+                handler.on(eventName, fn);
+            }
+        });
+    }
+}
+
+// #endregion Listeners
+
+//////////////////////////////
+// #region Children
+//////////////////////////////
 
 /**
  * Computes the class name for a child element.
@@ -485,10 +525,10 @@ export function spawnNode(element, name, config) {
     return node;
 }
 
-// #endregion Template Children
+// #endregion Children
 
 ////////////////////////////////
-// #region Template Elements
+// #region Templates
 ////////////////////////////////
 /**
  * Returns the template selector.
@@ -713,4 +753,4 @@ export async function applyTemplate(element, template, payload = {}) {
     }
 }
 
-// #endregion Template Elements
+// #endregion Templates

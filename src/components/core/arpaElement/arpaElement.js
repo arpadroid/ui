@@ -19,7 +19,7 @@ import { hasProp, getProp, setProp, getArrayProp } from './helper/arpaElementPro
 
 import { renderTemplate, getClass, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper';
 import { selectTemplates, spawnNode, computeBlueprint } from './helper/arpaElementTemplate.helper';
-import { applyTemplateListener } from './helper/arpaElementTemplate.helper';
+import { applyTemplateListeners } from './helper/arpaElementTemplate.helper';
 
 const { arpaElementI18n } = I18nTool;
 
@@ -737,13 +737,7 @@ class ArpaElement extends HTMLElement {
     }
 
     async initializeTemplateListeners() {
-        await this.onRendered();
-        if (!Object.values(this.templateListeners).length) {
-            return;
-        }
-        for (const [, listener] of Object.entries(this.templateListeners)) {
-            applyTemplateListener(this, listener.attr, listener.value, listener?.fn);
-        }
+        applyTemplateListeners(this);
     }
 
     disconnectedCallback() {
@@ -1010,9 +1004,25 @@ class ArpaElement extends HTMLElement {
         return true;
     }
 
-    async onRendered() {
+    /**
+     * Called after render.
+     * @param {{ waitForNodesRendered?: boolean, waitForZones?: boolean, patient?: boolean }} [options]
+     * @returns {Promise<boolean>}
+     */
+    async onRendered(options) {
+        let { waitForZones = false } = options || {};
+        const { patient = false, waitForNodesRendered = true } = options || {};
+        if (patient) {
+            waitForZones = true;
+        }
         await this.promise;
-        await this.waitForNodes();
+        if (patient) {
+            await this.waitForArpaNodes(this.arpaNodes, { waitForDeferred: true });
+        }
+        await this.waitForNodes(this.nodes, { onRendered: waitForNodesRendered });
+        if (waitForZones) {
+            await this.waitForZones();
+        }
         await this.$onRendered();
         return true;
     }
