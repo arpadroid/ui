@@ -15,6 +15,16 @@ const FORBIDDEN_ATTRIBUTES = ['template', 'content', 'classNames', 'className'];
 ////////////////////////////////
 
 /**
+ * @param {unknown} el
+ * @returns {boolean}
+ */
+export function isArpaElement(el) {
+    if (!(el instanceof HTMLElement)) return false;
+    if (!('isArpaElement' in el)) return false;
+    return Boolean(el.isArpaElement);
+}
+
+/**
  * Returns the parent ArpaElement of the node.
  * @param {HTMLElement & { arpaNode?: ArpaElement, _config?: { arpaElement?: ArpaElement, renderContainerElement?: ArpaElement   } }} element
  * @returns {ArpaElement | null}

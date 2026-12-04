@@ -22,8 +22,8 @@ export type ArpaNodeConfigType = {
     allowDisconnectedInitialization?: boolean;
     zoneTarget?: string;
     locator?: {
-        parentNode: Node | null;
-        previousSibling: Node | null;
-        nextSibling: Node | null;
+        parentNode?: Node | null;
+        previousSibling?: Node | null;
+        nextSibling?: Node | null;
     };
 };

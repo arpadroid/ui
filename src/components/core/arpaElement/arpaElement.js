@@ -412,6 +412,10 @@ class ArpaElement extends HTMLElement {
             await contentNode.promise;
         }
         replace && (contentNode.innerHTML = '');
+        if (callOnContentSet) {
+            const rv = await this.$onContentSet();
+            if (rv === false) return false;
+        }
         if (
             contentNode !== this &&
             'setContent' in contentNode &&
@@ -427,7 +431,6 @@ class ArpaElement extends HTMLElement {
             }
         }
 
-        callOnContentSet && this.$onContentSet();
         return true;
     }
 
@@ -441,7 +444,8 @@ class ArpaElement extends HTMLElement {
         return false;
     }
 
-    $onContentSet() {}
+    /** @returns {Promise<boolean | void>} */
+    async $onContentSet() {}
 
     /**
      * Called when a zone is placed in the element. Override this method to perform actions after a zone is placed.
@@ -519,16 +523,17 @@ class ArpaElement extends HTMLElement {
      * Edits a node element, spawns it if not connected.
      * @param {string} name
      * @param {ArpaNodeConfigType} [config]
-     * @returns {HTMLElement | Node | null}
+     * @returns {Promise<HTMLElement | Node | null>}
      */
-    editNode(name, config = {}) {
+    async editNode(name, config = {}) {
         if (!name) return null;
         this.setNodeConfig(name, mergeObjects(this.getNodeConfig(name) || {}, config));
         const node = /** @type {HTMLElement} */ (this.spawnNode(name, config));
         if (node && !node?.isConnected) {
-            this.batcher?.writeFn(node, () => {
+            await this.batcher?.writeFn(node, () => {
                 this.attachNode(node, name);
             });
+            applyTemplateListeners(this);
         }
         return node;
     }

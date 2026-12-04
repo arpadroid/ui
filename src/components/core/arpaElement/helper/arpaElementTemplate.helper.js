@@ -6,6 +6,7 @@
  * @typedef {import("../../arpaNode/arpaNode").default} ArpaNode
  * @typedef {import("../../arpaZone/arpaZone").default} ArpaZone
  * @typedef {import("../arpaElement").default} ArpaElement
+ * @typedef {import('../arpaElement.types').ArpaElementNodeType} ArpaElementNodeType
  * @typedef {import('../arpaElement.types').ArpaElementContentNodeType} ArpaElementContentNodeType
  */
 
@@ -31,7 +32,7 @@ export function processTemplateVariable(name, value, element) {
         if (child) {
             value = renderChild(element, name, child);
             if (typeof value === 'string' && value.indexOf('{') !== -1) {
-                value = processTemplate(value, element?.getTemplateVars?.() || {}, element);
+                value = processTemplate(value, element, element?.getTemplateVars?.());
             }
             // if there is a node defined it takes priority over other values.
             return value;
@@ -61,11 +62,11 @@ export function processTemplateVariable(name, value, element) {
 /**
  * Processes a template string and replaces the placeholders with the provided props.
  * @param {string} template
- * @param {Record<string, unknown>} props
  * @param {ArpaElement} [element]
+ * @param {Record<string, unknown>} props
  * @returns {string}
  */
-export function _processTemplate(template, props = {}, element) {
+export function _processTemplate(template, element, props = {}) {
     if (!template) {
         return '';
     }
@@ -100,13 +101,13 @@ export function _processTemplate(template, props = {}, element) {
 /**
  * Processes a template string and replaces the placeholders with the provided props.
  * @param {string} template
- * @param {Record<string, unknown>} props
  * @param {ArpaElement} [element]
+ * @param {Record<string, unknown>} props
  * @returns {string}
  */
-export function processTemplate(template, props = {}, element) {
-    template = processTemplateAttributes(template, props, element);
-    return _processTemplate(template, props, element);
+export function processTemplate(template, element, props = {}) {
+    template = processTemplateAttributes(template, element, props);
+    return _processTemplate(template, element, props);
 }
 
 /**
@@ -173,11 +174,11 @@ function getTemplateAttributeMatch(template, lastIndex, equalsIndex) {
 /**
  * Processes a template attribute token.
  * @param {string} template
- * @param {Record<string, unknown>} props
  * @param {ArpaElement} [element]
+ * @param {Record<string, unknown>} props
  * @returns {string}
  */
-export function processTemplateAttributes(template, props = {}, element) {
+export function processTemplateAttributes(template, element, props = {}) {
     if (!template) {
         return '';
     }
@@ -248,11 +249,12 @@ export function registerTemplateEventListener(element, attr, value) {
 
 /**
  * @param {ArpaElement} element
+ * @param {ArpaElementListenerPayloadType[]} [listeners]
  */
-export async function applyTemplateListeners(element) {
+export async function applyTemplateListeners(element, listeners) {
     await element.onRendered({ patient: true });
     if (element.innerHTML.trim() === '') return;
-    const listeners = Object.values(element.templateListeners);
+    listeners = listeners || Object.values(element.templateListeners);
     const selector = listeners
         .map(({ attr, value }) => `[${CSS.escape(attr)}="{${CSS.escape(value)}}"]`)
         .join(', ');
@@ -438,7 +440,7 @@ export function getNodeAttributes(element, name, config = {}, attributes = {}) {
         }
         if (typeof attr[key] === 'string') {
             if (key.startsWith('on') || key.startsWith('$on')) continue;
-            attr[key] = processTemplate(attr[key], element?.templateVars, element);
+            attr[key] = processTemplate(attr[key], element, element?.templateVars);
         }
     }
 
@@ -457,8 +459,8 @@ export function getNodeContent(element, name = 'content', config = {}) {
     typeof content === 'function' && (content = content());
     const rv = processTemplate(
         /** @type {string} **/ (content),
-        element?.getPayload(element?.templateVars),
-        element
+        element,
+        element?.getPayload(element?.templateVars)
     );
 
     return rv;
@@ -503,24 +505,28 @@ export function renderChildNode(element, name, options, attributes = {}) {
  * @param {ArpaElement} element
  * @param {string} name
  * @param {ArpaNodeConfigType} config
- * @returns {import('../arpaElement.types').ArpaElementNodeType | null}
+ * @returns {ArpaElementContentNodeType | null}
  */
 export function spawnNode(element, name, config) {
-    let node = element.nodes[name];
+    let node = /** @type {ArpaElementContentNodeType} */ (element.nodes[name]);
+
     if (node instanceof HTMLElement) {
         if (typeof config.attr === 'object') {
             attr(node, config.attr);
         }
-        // @ts-ignore
-        setNodeContent(node, getNodeContent(element, name, config));
+        if (typeof config.content !== 'undefined') {
+            // @ts-ignore
+            setNodeContent(node, getNodeContent(element, name, config));
+        }
         return node;
     }
-    const conf = mergeObjects(element.getNodeConfig(name) || {}, config);
+    const nodeConfig = element.getNodeConfig(name) || {};
+    const conf = mergeObjects(nodeConfig, config);
 
     const renderedNode = renderChildNode(element, name, conf);
     if (renderedNode) {
         element.nodes[name] = /** @type {HTMLElement} */ (renderedNode);
-        node = /** @type {HTMLElement} */ (renderedNode);
+        node = /** @type {ArpaElementContentNodeType} */ (renderedNode);
     }
     return node;
 }
@@ -580,7 +586,7 @@ export async function applyTemplateAttributes(element, template, _payload = {}, 
     const attributes = getTemplateAttributes(template, attributePrefix);
     for (const key in attributes) {
         if (typeof attributes[key] === 'string' && !key.startsWith('on')) {
-            attributes[key] = processTemplate(attributes[key], payload, element);
+            attributes[key] = processTemplate(attributes[key], element, payload);
         }
     }
 
@@ -706,10 +712,10 @@ export function renderTemplate(component, _template, vars = component.getTemplat
             vars[tplVar] = vars[tplVar](component);
         }
         if (typeof vars[tplVar] === 'string') {
-            vars[tplVar] = processTemplate(vars[tplVar], vars, component);
+            vars[tplVar] = processTemplate(vars[tplVar], component, vars);
         }
     }
-    const result = template && processTemplate(template, vars, component);
+    const result = template && processTemplate(template, component, vars);
     let rv = typeof result === 'string' ? result : '';
     // Skip the extra HTML parse unless the markup contains zones or nodes to register/dedupe.
     const lowerRv = rv.toLowerCase();

@@ -95,18 +95,42 @@ arpa-button button arpa-tooltip.tooltip {
     pointer-events: none;
 }
 
-.button--link {
+button.button--link,
+.button--link button {
+    --button-color: var(--color-primary);
+
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
     height: auto;
     padding: 0;
-    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--button-color);
     cursor: pointer;
     background-color: transparent;
     border: none;
     box-shadow: none;
+
+    .button__content.button__content,
+    span {
+        text-decoration-thickness: 0.125rem;
+        text-underline-offset: 0.25rem;
+    }
+
+    .icon {
+        --icon-size: 1.3rem;
+
+        font-weight: 700;
+        color: var(--button-color);
+    }
 }
 
 .button--link:hover {
-    text-decoration: underline;
+    .button__content,
+    span {
+        text-decoration: underline;
+    }
 }
 
 /* Disabled */

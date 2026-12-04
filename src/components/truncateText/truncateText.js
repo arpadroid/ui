@@ -144,12 +144,22 @@ class TruncateText extends ArpaElement {
 
     async $onContentSet() {
         await this.promise;
-        this._textContent = this.contentNode?.textContent?.trim() || '';
-        this._childNodes = [...(this.contentNode?.childNodes || [])].filter(node => {
+
+        const stagedNodes = [...(this._childNodes || [])];
+        const liveNodes = [...(this.contentNode?.childNodes || [])];
+        const childNodes = [...new Set([...stagedNodes, ...liveNodes])].filter(node => {
             if (!(node instanceof HTMLElement)) return true;
-            return !node.classList?.contains('iconButton');
+            return Boolean(!node.classList?.contains('iconButton'));
         });
-        this.reRender();
+        this._textContent = childNodes.map(node => node.textContent || '').join('').trim();
+        this._childNodes = childNodes;
+        if (this.canTruncate()) {
+            this.reRender();
+            return false;
+        }
+        this.nodes.button?.remove();
+        this.ellipsisNode?.remove();
+        this.removeAttribute('is-truncated');
     }
 
     async $initializeNodes() {

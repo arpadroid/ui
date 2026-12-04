@@ -22,6 +22,7 @@ export {
     getTemplatesSelector,
     processTemplate,
     processTemplateVariable,
+    applyTemplateListeners,
     renderTemplate,
     selectTemplates,
     spawnNode
