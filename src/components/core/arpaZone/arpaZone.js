@@ -148,6 +148,7 @@ class ArpaZone extends HTMLElement {
     }
 
     async findZoneElement(element = this.element) {
+        if (!(element instanceof HTMLElement)) return;
         await element?.waitForArpaNodes();
         let zoneElement = this.selectZoneElement(element);
         if (zoneElement) {
@@ -158,13 +159,25 @@ class ArpaZone extends HTMLElement {
         if (zoneElement) {
             return zoneElement;
         }
-        await element?.waitForArpaNodes();
+        await element?.onRendered();
         zoneElement = this.selectZoneElement(element);
         if (zoneElement) {
             return zoneElement;
         }
-        await element?.onRendered();
-        return this.selectZoneElement(element);
+        return new Promise(resolve => {
+            const timeout = setTimeout(() => {
+                observer.disconnect();
+                resolve(this.selectZoneElement(element));
+            }, 1000);
+            const observer = new MutationObserver(() => {
+                const target = this.selectZoneElement(element);
+                if (!target) return;
+                clearTimeout(timeout);
+                observer.disconnect();
+                resolve(target);
+            });
+            observer.observe(element, { childList: true, subtree: true });
+        });
     }
 
     /**
