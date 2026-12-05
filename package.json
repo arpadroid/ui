@@ -41,7 +41,7 @@
     },
     "homepage": "https://github.com/arpadroid/ui#readme",
     "devDependencies": {
-        "@babel/preset-env": "^8.0.7"
+        "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
         "@arpadroid/i18n": "file:../i18n",
