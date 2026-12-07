@@ -31,6 +31,17 @@ export function hasProp(element, name, config = element._config) {
         return payload[dashedToCamel(name)];
     }
 }
+/**
+ * Normalizes a prop value, e.g., trims strings.
+ * @param {unknown} value
+ * @returns {string | undefined}
+ */
+export function normalizePropValue(value) {
+    if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+    if (typeof value === 'string') return value.trim();
+    if (Array.isArray(value)) return value.join(',');
+    return undefined;
+}
 
 /**
  * Returns a component property's value, either from attributes or config.
@@ -50,6 +61,46 @@ export function getProp(element, name, config = element._config ?? {}) {
         rv = undefined;
     }
     return typeof rv === 'string' ? rv.trim() : rv;
+}
+
+/**
+ * @param {ArpaElement} element
+ * @param {ArpaElement} fallbackElement
+ * @param {string} prop
+ * @returns {string | undefined}
+ */
+export function getPropWithFallback(element, fallbackElement, prop) {
+    const attrName = camelToDashed(prop);
+    const propName = /** @type {keyof typeof element._config} */ (dashedToCamel(prop));
+    const fallbackConfig = /** @type {Record<string, unknown> | undefined} */ (fallbackElement?._config);
+    const config = element._config;
+    return normalizePropValue(
+        element.getAttribute(attrName) ??
+            element.payload?.[prop] ??
+            fallbackElement?.getAttribute(attrName) ??
+            config?.[propName] ??
+            fallbackConfig?.[String(propName)]
+    );
+}
+
+/**
+ * @param {ArpaElement} element
+ * @param {ArpaElement} fallbackElement
+ * @param {string} prop
+ * @returns {boolean}
+ */
+export function hasPropWithFallback(element, fallbackElement, prop) {
+    const attrName = camelToDashed(prop);
+    const propName = /** @type {keyof typeof element._config} */ (dashedToCamel(prop));
+    const fallbackConfig = /** @type {Record<string, unknown> | undefined} */ (fallbackElement?._config);
+    const config = element._config;
+    return Boolean(
+        element.hasAttribute(attrName) ||
+        element.payload?.[prop] ||
+        fallbackElement?.hasAttribute(attrName) ||
+        config?.[propName] ||
+        fallbackConfig?.[String(propName)]
+    );
 }
 
 /**

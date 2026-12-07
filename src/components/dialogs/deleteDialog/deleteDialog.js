@@ -18,7 +18,6 @@ class DeleteDialog extends ConfirmDialog {
             icon: 'delete',
             canClose: true,
             confirmIcon: 'delete',
-            lblConfirm: '{i18n:lblConfirm}',
             attributes: {
                 variant: 'delete'
             }

@@ -17,10 +17,7 @@ class DarkModeButton extends IconButton {
         const config = {
             icon: 'dark_mode',
             iconLight: 'light_mode',
-            labelText: '{i18n:lblDarkMode}',
-            label: '{i18n:lblDarkMode}',
-            tooltip: '{i18n:lblDarkMode}',
-            labelLight: '{i18n:lblLightMode}',
+            tooltip: '{lblDarkMode}',
             nodesConfig: {
                 content: { canRender: false }
             }
@@ -42,11 +39,11 @@ class DarkModeButton extends IconButton {
         if (styleNode.disabled) {
             styleNode.removeAttribute('disabled');
             this.setIcon(this.getProp('iconLight'));
-            this.setTooltip(this.getProp('labelLight'));
+            this.setTooltip(this.getProp('lblLightMode'));
         } else {
             styleNode.disabled = true;
             this.setIcon(this.getProp('icon'));
-            this.setTooltip(this.getProp('label').toString());
+            this.setTooltip(this.getProp('lblDarkMode').toString());
         }
     }
 }

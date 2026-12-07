@@ -82,11 +82,6 @@ class ArpaImage extends ArpaElement {
                 huge: 4000,
                 adaptive: '100%'
             },
-            // i18n
-            errLoad: '{i18n:errLoad}',
-            lblLoadingImage: '{i18n:lblLoadingImage}',
-            txtNoImage: '{i18n:txtNoImage}',
-            txtUploadImage: '{i18n:txtUploadImage}'
         };
         return super.getDefaultConfig(config);
     }

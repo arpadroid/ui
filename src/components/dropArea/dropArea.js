@@ -27,7 +27,7 @@ class DropArea extends ArpaElement {
     getDefaultConfig() {
         this.i18nKey = 'ui.dropArea';
         return mergeObjects(super.getDefaultConfig(), {
-            label: '{i18n:txtDropFiles}',
+            label: '{txtDropFiles}',
             className: 'dropArea',
             classNames: [() => this.hasProp('hasInput') && 'dropArea--hasInput'],
             icon: 'arrow_upload_ready',

@@ -1,10 +1,10 @@
 .tooltip {
     --triangle-width: 0.5rem;
-    --border-color: var(--grey-300);
+    --border-color: var(--grey-400);
     --bg-color: var(--grey-20);
-    --text-color: var(--grey-700);
+    --text-color: var(--grey-800);
     --icon-color: var(--text-color);
-    --tooltip-padding: 0.35rem 0.75rem;
+    --tooltip-padding: 0.375rem 0.5rem;
     --handler-color: var(--grey-500);
     --handler-color-hover: var(--grey-700);
 
@@ -24,8 +24,8 @@
     width: max-content;
     max-width: 23.75rem;
     padding: var(--tooltip-padding);
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 700;
     line-height: 1rem;
     color: var(--text-color);
     text-align: left;

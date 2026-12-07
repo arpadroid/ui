@@ -181,8 +181,8 @@ export const InlineButton = {
         hasButton: true,
         maxLength: 60,
         inlineLayout: true,
-        lblShow: '{i18n:lblShowMore}',
-        lblHide: '{i18n:lblShowLess}',
+        lblShow: '{lblShowMore}',
+        lblHide: '{lblShowLess}',
         icon: 'expand_more',
         iconHide: 'expand_less'
     },

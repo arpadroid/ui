@@ -48,10 +48,6 @@ export function processTemplateVariable(name, value, element) {
         }
     }
 
-    if (name.startsWith('i18n:')) {
-        const i18nKey = name.slice(5);
-        value = element?.i18nText(i18nKey) || value;
-    }
     const propValue = element?.getProp(name) || '';
     if (value === element?._config[name]) {
         return propValue;

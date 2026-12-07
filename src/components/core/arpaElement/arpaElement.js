@@ -14,7 +14,11 @@ import { defineCustomElement, attr, bind, classNames, DomBatcherTool } from '@ar
 import { I18nTool, I18n } from '@arpadroid/i18n';
 
 import { hasZone, sanitizeAttributes, hasContent } from './helper/arpaElement.helper';
-import { getCallbackProp } from './helper/arpaElementProps.helper.js';
+import {
+    getCallbackProp,
+    getPropWithFallback,
+    hasPropWithFallback
+} from './helper/arpaElementProps.helper.js';
 import { hasProp, getProp, setProp, getArrayProp } from './helper/arpaElementProps.helper.js';
 
 import { renderTemplate, getClass, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper';
@@ -236,12 +240,36 @@ class ArpaElement extends HTMLElement {
      */
     getProp(name) {
         const rv = getProp(this, name);
-        if (typeof rv === 'string' && rv.startsWith('{i18n:')) {
-            const key = getStringBetween(rv, '{i18n:', '}');
-            const text = key && this.i18nText(key);
-            if (text) return this.i18n(key);
+        let i18nText = '';
+        if (typeof rv === 'undefined') {
+            i18nText = this.i18nText(name);
+        } else if (typeof rv === 'string' && rv?.startsWith('{')) {
+            const propName = rv.slice(1, -1);
+            i18nText = this.i18nText(propName);
         }
+        if (i18nText) return i18nText;
+
         return rv;
+    }
+
+    /**
+     * @param {string} name
+     * @param {ArpaElement} fallback
+     * @returns {string | undefined}
+     */
+    getPropWithFallback(name, fallback) {
+        return getPropWithFallback(this, fallback, name);
+    }
+
+    /**
+     * @param {string[]} props
+     * @param {ArpaElement} fallbackElement
+     */
+    handlePropsWithFallback(props, fallbackElement) {
+        props.forEach(prop => {
+            const val = this.getPropWithFallback(prop, fallbackElement);
+            val && this.setAttribute(camelToDashed(prop), val);
+        });
     }
 
     /**
@@ -364,6 +392,28 @@ class ArpaElement extends HTMLElement {
         return hasProp(this, name);
     }
 
+    /**
+     * @param {string} name
+     * @param {ArpaElement} fallback
+     * @returns {boolean}
+     */
+    hasPropWithFallback(name, fallback) {
+        return hasPropWithFallback(this, fallback, name);
+    }
+
+    /**
+     * @param {string[]} props
+     * @param {ArpaElement} fallbackElement
+     */
+    handleHasPropsWithFallback(props, fallbackElement) {
+        props.forEach(prop => {
+            const val = this.hasPropWithFallback(prop, fallbackElement);
+            if (val) {
+                this.setAttribute(camelToDashed(prop), this.getProp(prop) || '');
+            }
+        });
+    }
+
     // #endregion Has
 
     ////////////////////
@@ -423,10 +473,10 @@ class ArpaElement extends HTMLElement {
         ) {
             await contentNode.setContent(childNodes, { callOnContentSet: true, replace: true });
         } else {
-            const position = this.getProp('contentPosition') || 'append';
+            const position = this.getProp('contentPosition');
             if (position === 'prepend') {
                 contentNode.prepend(...childNodes);
-            } else if (position === 'append') {
+            } else {
                 contentNode.append(...childNodes);
             }
         }

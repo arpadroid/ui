@@ -16,6 +16,10 @@
     /* Recursive */
     --font-recursive: recursive, arial, helvetica, sans-serif;
 
+    /* Helvetica Neue */
+    --font-helvetica: 'Helvetica Neue', arial, helvetica, sans-serif;
+    --font-helvetica-outline: 'Helvetica Neue Outline', arial, helvetica, sans-serif;
+
     /* Quicksand */
     --font-quicksand: quicksand, arial, helvetica, sans-serif;
     --font-quicksand-bold: quicksandbold, arial, helvetica, sans-serif;
@@ -122,4 +126,98 @@
 @font-face {
     font-family: Recursive;
     src: url('fonts/Recursive.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 100;
+    src: url('fonts/HelveticaNeueUltraLight.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: italic;
+    font-weight: 100;
+    src: url('fonts/HelveticaNeueUltraLightItal.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 300;
+    src: url('fonts/HelveticaNeueLight.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: italic;
+    font-weight: 300;
+    src: url('fonts/HelveticaNeueLightItalic.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 300;
+    font-stretch: condensed;
+    src: url('fonts/helvetica-47-light-condensed-587ebd7b5a6f6.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: italic;
+    font-weight: 400;
+    src: url('fonts/HelveticaNeueItalic.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 500;
+    src: url('fonts/HelveticaNeueMedium.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/HelveticaNeueBold.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: italic;
+    font-weight: 700;
+    src: url('fonts/HelveticaNeueBoldItalic.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 700;
+    font-stretch: condensed;
+    src: url('fonts/HelveticaNeueCondensedBold.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: italic;
+    font-weight: 900;
+    src: url('fonts/HelveticaBlkIt.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: normal;
+    font-weight: 900;
+    font-stretch: condensed;
+    src: url('fonts/HelveticaNeueCondensedBlack.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue Outline';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/helvetica-75-bold-outline-587ebe00b76ba.ttf');
 }

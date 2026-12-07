@@ -28,8 +28,6 @@ class ConfirmDialog extends Dialog {
             confirmIcon: 'check_circle',
             icon: 'warning',
             id: 'confirm-dialog',
-            lblCancel: '{i18n:lblCancel}',
-            lblConfirm: '{i18n:lblConfirm}'
         };
         return mergeObjects(super.getDefaultConfig(), config);
     }
