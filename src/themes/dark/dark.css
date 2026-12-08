@@ -19,6 +19,8 @@
     --grey-200: #333;
     --grey-175: #2d2d2d;
     --grey-150: #262626;
+    --grey-140: #242424;
+    --grey-130: #212121;
     --grey-125: #202020;
     --grey-100: #1a1a1a;
     --grey-75: #141414;
@@ -58,7 +60,7 @@
     --overlay-98: rgb(26 26 26 / 98%);
     --overlay: rgb(26 26 26 / 90%);
     --overlay-light: rgb(28 28 28 / 50%);
-    --overlay-medium: rgb(26 26 26  / 75%);
+    --overlay-medium: rgb(26 26 26 / 75%);
 
     /** 
      * Highlights
@@ -109,5 +111,5 @@
     --input-box-shadow: none;
     --field-option-active-background: var(--grey-150);
     --input-bg-color: var(--grey-150);
-    --image-bg-color: var(--grey-150);
+    --image-bg-color: var(--grey-130);
 }
