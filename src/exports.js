@@ -35,6 +35,7 @@ export { default as ArpaElement } from './components/core/arpaElement/arpaElemen
 export { default as ArpaNode } from './components/core/arpaNode/arpaNode.js';
 export { default as ArpaFragment } from './components/core/arpaFragment/arpaFragment.js';
 export { default as ArpaZone } from './components/core/arpaZone/arpaZone.js';
+export { default as ArpaPortal } from './components/core/arpaPortal/arpaPortal.js';
 export { default as TestNode } from './components/core/arpaNode/stories/testNode.js';
 
 /**
@@ -64,14 +65,7 @@ export { default as CircularSpinner } from './components/preloaders/circularSpin
 export { default as CircularProgress } from './components/preloaders/circularProgress/circularProgress.js';
 export { default as LinearProgress } from './components/preloaders/linearProgress/linearProgress.js';
 
-/**
- * Inputs.
- */
 export { default as DropArea } from './components/dropArea/dropArea.js';
-
-/**
- * Pager.
- */
 export { default as Pager } from './components/pager/pager.js';
 
 /**

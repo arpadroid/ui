@@ -1,4 +1,4 @@
-import ArpaElement from '../arpaElement/arpaElement.js';
+import ArpaElement, { ArpaElementContentNodeType } from '../arpaElement/arpaElement.js';
 import { ArpaElementContentType } from '../arpaElement/arpaElement.types';
 
 export type ArpaNodeAttributesType = Record<string, unknown> | (() => Record<string, unknown>);
@@ -21,9 +21,16 @@ export type ArpaNodeConfigType = {
     zoneName?: string;
     allowDisconnectedInitialization?: boolean;
     zoneTarget?: string;
-    locator?: {
-        parentNode?: Node | null;
-        previousSibling?: Node | null;
-        nextSibling?: Node | null;
-    };
+    locator?: LocatorType;
+};
+
+export type LocatorType = {
+    parentNode?: Node | null;
+    previousSibling?: Node | null;
+    nextSibling?: Node | null;
+    placeholder?: LocatorPlaceholderType;
+};
+
+export type LocatorPlaceholderType = HTMLElement & {
+    placeholderElement?: ArpaElementContentNodeType;
 };

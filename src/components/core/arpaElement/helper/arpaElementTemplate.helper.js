@@ -246,8 +246,9 @@ export function registerTemplateEventListener(element, attr, value) {
 /**
  * @param {ArpaElement} element
  * @param {ArpaElementListenerPayloadType[]} [listeners]
+ * @param {HTMLElement} [container]
  */
-export async function applyTemplateListeners(element, listeners) {
+export async function applyTemplateListeners(element, listeners, container = element) {
     await element.onRendered({ patient: true });
     if (element.innerHTML.trim() === '') return;
     listeners = listeners || Object.values(element.templateListeners);
@@ -257,7 +258,7 @@ export async function applyTemplateListeners(element, listeners) {
 
     if (!selector) return;
 
-    element.querySelectorAll(selector).forEach(el => {
+    container.querySelectorAll(selector).forEach(el => {
         listeners
             .filter(listener => el.getAttribute(listener.attr) === `{${listener.value}}`)
             .forEach(async listener => {

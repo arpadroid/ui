@@ -1,4 +1,4 @@
-import { ArpaNodeConfigType } from '../arpaNode/arpaNode.types';
+import { ArpaNodeConfigType, LocatorType } from '../arpaNode/arpaNode.types';
 import ArpaElement, { ArpaNode } from './arpaElement';
 
 export type ArpaElementConfigType = {
@@ -25,9 +25,11 @@ export type ArpaElementConfigType = {
 
 export type ArpaElementBluePrintType = string | (() => string);
 
-export type ArpaElementContentNodeType = ArpaElement | HTMLElement | ArpaNode | Element;
+export type ArpaElementContentNodeType = (ArpaElement | HTMLElement | ArpaNode | Element) & {
+    locator?: LocatorType;
+};
 
-export type ArpaElementNodeType = ArpaElementContentNodeType | HTMLElement | Node | DocumentFragment;
+export type ArpaElementNodeType = ArpaElementContentNodeType | Node | DocumentFragment;
 
 export type TemplateContentMode = 'add' | 'content' | 'prepend' | 'append' | 'list-item' | 'view';
 

@@ -1,6 +1,7 @@
 /**
  * @typedef {import('../../arpaNode/arpaNode.types').ArpaNodeConfigType} ArpaNodeConfigType
  * @typedef {import("../arpaElement").default} ArpaElement
+ * @typedef {import("../../arpaPortal/arpaPortal").default} ArpaPortal
  * @typedef {import("../../arpaNode/arpaNode").default} ArpaNode
  * @typedef {import("../../arpaZone/arpaZone").default} ArpaZone
  */
@@ -45,7 +46,7 @@ export function normalizePropValue(value) {
 
 /**
  * Returns a component property's value, either from attributes or config.
- * @param {ArpaElement | ArpaNode | ArpaZone} element
+ * @param {ArpaElement | ArpaNode | ArpaZone | ArpaPortal} element
  * @param {string} name
  * @param {Record<string, unknown>} [config]
  * @returns {string | unknown}
