@@ -49,7 +49,10 @@ class ArpaZone extends HTMLElement {
     }
 
     _initializeContent() {
-        this.fragment = document.createDocumentFragment();
+        this.fragment = /** @type {DocumentFragment & { zone: ArpaZone }} */ (
+            document.createDocumentFragment()
+        );
+        this.fragment.zone = this;
         this.fragment.append(...this.childNodes);
         this._childNodes = [...this.fragment.childNodes];
     }

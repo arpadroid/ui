@@ -5,8 +5,9 @@
  * @typedef {import('../arpaElement/arpaElement.types').ArpaElementContentNodeType} ArpaElementContentNodeType
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
+import { observerMixin, dummySignal, dummyListener } from '@arpadroid/tools';
 import { getProp } from '../arpaElement/helper/arpaElementProps.helper';
-import { getArpaElement } from '../arpaElement/helper/arpaElement.helper';
+import { getArpaElement, getZone } from '../arpaElement/helper/arpaElement.helper';
 import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper';
 
 export class ArpaPortal extends HTMLElement {
@@ -18,7 +19,13 @@ export class ArpaPortal extends HTMLElement {
         super();
         this.onBreakpointChange = this.onBreakpointChange.bind(this);
         this.setConfig(config);
+
+        this.signal = dummySignal;
+        this.on = dummyListener;
+        observerMixin(this);
+
         this._initializeContent();
+        this._initializePortal();
     }
 
     _initializeContent() {
@@ -27,6 +34,18 @@ export class ArpaPortal extends HTMLElement {
         this.fragment = document.createDocumentFragment();
         this._childNodes = [...this.childNodes];
         this.fragment.append(...this._childNodes);
+    }
+
+    async _initializePortal() {
+        if (this.initialized) return;
+        this.minWidth = Number(getProp(this, 'minWidth'));
+        this.maxWidth = Number(getProp(this, 'maxWidth'));
+        if (!this.minWidth && !this.maxWidth) return;
+        const query = this.buildQuery(this.minWidth, this.maxWidth);
+        this.mql = window.matchMedia(query);
+        this.mql.addEventListener('change', this.onBreakpointChange);
+        this.onBreakpointChange({ matches: this.mql.matches, isInitial: true });
+        this.initialized = true;
     }
 
     /**
@@ -50,13 +69,15 @@ export class ArpaPortal extends HTMLElement {
         return {};
     }
 
-    connectedCallback() {
-        this.minWidth = Number(getProp(this, 'minWidth'));
-        this.maxWidth = Number(getProp(this, 'maxWidth'));
-        const query = this.buildQuery(this.minWidth, this.maxWidth);
-        this.mql = window.matchMedia(query);
-        this.mql.addEventListener('change', this.onBreakpointChange);
-        this.onBreakpointChange({ matches: this.mql.matches });
+    getElement() {
+        let element = getArpaElement(this);
+        if (!element) {
+            const zone = getZone(this);
+            if (zone) {
+                element = getArpaElement(zone);
+            }
+        }
+        return element;
     }
 
     /**
@@ -104,10 +125,14 @@ export class ArpaPortal extends HTMLElement {
         return elements;
     }
 
-    /** @param {MediaQueryListEvent | { matches: boolean }} event */
-    onBreakpointChange(event) {
+    /** @param {MediaQueryListEvent | { matches: boolean, isInitial: boolean }} event */
+    async onBreakpointChange(event) {
         const isMatch = event.matches;
-        if (!this.elements) {
+        this.elements = this.initializePortalElements();
+        this.element = await this.getElement();
+
+        if (isMatch && !this.elements.length) {
+            await this.element?.promise;
             this.elements = this.initializePortalElements();
         }
         if (!this.elements?.length && !this.template && !this._childNodes?.length) {
@@ -124,7 +149,7 @@ export class ArpaPortal extends HTMLElement {
      * Adds elements to the portal.
      * @param {ArpaElementContentNodeType[]} elements
      */
-    addContent(elements) {
+    async addContent(elements) {
         if (this.template && !this.templateInitialized) {
             const tplChildren = Array.from(this.template.content.childNodes);
             this._childNodes = [...tplChildren, ...this._childNodes];
@@ -132,14 +157,21 @@ export class ArpaPortal extends HTMLElement {
         }
         this.append(...this._childNodes);
         this.append(...elements);
-        const element = getArpaElement(this);
-        element && applyTemplateListeners?.(element, undefined, this);
+        this.element && applyTemplateListeners?.(this.element, undefined, this);
+        this.signal('connect', {
+            elements,
+            childNodes: [...this._childNodes]
+        });
     }
 
     /**
      * @param {ArpaElementContentNodeType[]} elements
      */
     async removeContent(elements) {
+        this.signal('disconnect', {
+            elements,
+            childNodes: [...this._childNodes]
+        });
         await this.restoreElements(elements);
         this._childNodes.forEach(child => child.parentNode?.removeChild(child));
     }

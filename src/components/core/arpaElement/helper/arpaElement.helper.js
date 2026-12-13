@@ -26,12 +26,12 @@ export function isArpaElement(el) {
 
 /**
  * Returns the parent ArpaElement of the node.
- * @param {HTMLElement & { arpaNode?: ArpaElement, _config?: { arpaElement?: ArpaElement, renderContainerElement?: ArpaElement   } }} element
+ * @param {import('../arpaElement.types').ArpaElementContentNodeType} element
  * @returns {ArpaElement | null}
  */
 export function getArpaElement(element) {
     let node = element.parentElement;
-    if (element._config?.arpaElement?.isArpaElement) {
+    if ('_config' in element && element._config?.arpaElement?.isArpaElement) {
         return element._config.arpaElement;
     }
     while (node) {
@@ -230,3 +230,35 @@ export function canRender(element, timeout = 200) {
 }
 
 // #endregion Template Rendering
+
+/////////////////////
+// #region Zones
+////////////////////
+
+/**
+ * @param {HTMLElement} element
+ * @returns {ArpaZone | undefined}
+ */
+export function getZone(element) {
+    let parent = element.parentNode;
+    while (parent) {
+        if ('zone' in parent && parent.zone) {
+            return /** @type {ArpaZone} */ (parent.zone);
+        }
+        if (parent instanceof HTMLElement && parent.tagName === 'ARPA-ZONE') {
+            return /** @type {ArpaZone} */ (parent);
+        }
+        parent = parent.parentNode;
+    }
+    return undefined;
+}
+
+/**
+ * @param {HTMLElement} el
+ * @returns {boolean}
+ */
+export function isWithinZone(el) {
+    return Boolean(getZone(el));
+}
+
+// #endregion Zones
