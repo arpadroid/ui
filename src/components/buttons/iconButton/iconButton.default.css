@@ -9,7 +9,7 @@ arpa-link.iconButton__button {
 }
 
 .iconButton__icon {
-    --icon-size: calc(var(--size) / 1.6);
+    --icon-size: calc(var(--size) / 1.9);
 }
 
 a.iconButton__button,
