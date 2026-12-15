@@ -72,9 +72,7 @@
     flex: 1 1 auto;
     height: auto;
     max-height: 100%;
-    font-family: var(--primary-font);
     font-size: 1rem;
-    font-weight: var(--button-weight);
     color: var(--button-color);
     letter-spacing: normal;
     letter-spacing: 0.0125rem;

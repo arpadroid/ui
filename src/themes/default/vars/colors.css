@@ -53,7 +53,8 @@
     --color-error-dark: var(--red-dark);
     --color-error-light: var(--red-light);
     --color-error-lightest: var(--red-lightest);
-    --color-background: var(--grey-20);
+    --color-background: var(--grey-50);
+    --color-surface: var(--grey-10);
     --overlay-95: rgb(255 255 255 / 95%);
     --overlay-98: rgb(255 255 255 / 98%);
     --overlay: rgb(247 247 247 / 90%);

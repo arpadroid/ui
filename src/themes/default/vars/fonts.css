@@ -10,65 +10,115 @@
     --font-4xl: 2rem;
     --font-5xl: 2.25rem;
 
-    /* Roboto */
-    --font-roboto: roboto, arial, helvetica, sans-serif;
+    /* Archivo Narrow */
+    --font-archivo-narrow: 'Archivo Narrow', arial, helvetica, sans-serif;
 
-    /* Recursive */
-    --font-recursive: recursive, arial, helvetica, sans-serif;
+    /* Jost */
+    --font-jost: jost, arial, helvetica, sans-serif;
 
-    /* Helvetica Neue */
-    --font-helvetica: 'Helvetica Neue', arial, helvetica, sans-serif;
-    --font-helvetica-outline: 'Helvetica Neue Outline', arial, helvetica, sans-serif;
+    /* Open Sans */
+    --font-open-sans: 'Open Sans', arial, helvetica, sans-serif;
 
-    /* Quicksand */
-    --font-quicksand: quicksand, arial, helvetica, sans-serif;
-    --font-quicksand-bold: quicksandbold, arial, helvetica, sans-serif;
-
-    /* Raleway */
-    --font-raleway: raleway, arial, helvetica, sans-serif;
-    --font-raleway-italic: ralewayitalic, arial, helvetica, sans-serif;
-
-    /* Avant Garde */
-    --font-avant-garde: avantgarde-bk, times, helvetica, sans-serif;
-    --font-avant-garde-exlt: avantgarde-extralight, arial, helvetica, sans-serif;
-    --font-avant-garde-lt: avantgarde-light, arial, helvetica, sans-serif;
-    --font-avant-garde-thin: avantgarde-thin, arial, helvetica, sans-serif;
+    /* Questrial */
+    --font-questrial: questrial, arial, helvetica, sans-serif;
 
     /* DIN */
     --font-din: din, arial, helvetica, sans-serif;
     --font-din-light: din-light, arial, helvetica, sans-serif;
     --font-din-bold: din-bold, arial, helvetica, sans-serif;
     --font-din-md: din-medium, arial, helvetica, sans-serif;
+    --font-din-black: din-black, arial, helvetica, sans-serif;
+
+    /* Helvetica Neue */
+    --font-helvetica: 'Helvetica Neue', arial, helvetica, sans-serif;
+    --font-helvetica-outline: 'Helvetica Neue Outline', arial, helvetica, sans-serif;
+
+    /* Raleway */
+    --font-raleway: raleway, arial, helvetica, sans-serif;
+    --font-raleway-italic: ralewayitalic, arial, helvetica, sans-serif;
+
+    /* Roboto */
+    --font-roboto: roboto, arial, helvetica, sans-serif;
+    --font-roboto-condensed: 'Roboto Condensed', arial, helvetica, sans-serif;
+    --font-roboto-flex: 'Roboto Flex', arial, helvetica, sans-serif;
+
+    /* Recursive */
+    --font-recursive: recursive, arial, helvetica, sans-serif;
+
+    /* Quicksand */
+    --font-quicksand: quicksand, arial, helvetica, sans-serif;
+    --font-quicksand-bold: quicksandbold, arial, helvetica, sans-serif;
+
+    /* Avant Garde */
+    --font-avant-garde-bk-bt: 'Avant Garde Bk BT', arial, helvetica, sans-serif;
+    --font-avant-garde-bq: 'Avant Garde BQ', arial, helvetica, sans-serif;
+    --font-avant-garde-bq-condensed: 'Avant Garde BQ Condensed', arial, helvetica, sans-serif;
+    --font-avant-garde-demi: 'Avant Garde Demi', arial, helvetica, sans-serif;
+    --font-avant-garde-demi-bq: 'Avant Garde Demi BQ', arial, helvetica, sans-serif;
+    --font-avant-garde-extra-light: 'Avant Garde Extra Light', arial, helvetica, sans-serif;
+    --font-avant-garde-gothic: 'Avant Garde Gothic', arial, helvetica, sans-serif;
+    --font-avant-garde-gothic-condensed: 'Avant Garde Gothic Condensed', arial, helvetica, sans-serif;
+    --font-avant-garde-gothic-c: 'Avant Garde Gothic C', arial, helvetica, sans-serif;
+    --font-avant-garde-lt: 'Avant Garde LT', arial, helvetica, sans-serif;
+    --font-avant-garde-lt-condensed: 'Avant Garde LT Condensed', arial, helvetica, sans-serif;
+    --font-avant-garde-xlight: 'Avant Garde XLight', arial, helvetica, sans-serif;
+    --font-avant-garde: var(--font-avant-garde-bq);
 
     /* Vars */
-    --primary-font: var(--font-quicksand);
+    --primary-font: var(--font-avant-garde);
     --secondary-font: var(--font-avant-garde);
-    --tertiary-font: var(--font-avant-garde-exlt);
+    --tertiary-font: var(--font-avant-garde);
 }
 
 @font-face {
-    font-family: AvantGarde-Bk;
-    src: url('fonts/AvantGardeBQ-Book.otf');
+    font-family: 'Archivo Narrow';
+    font-style: normal;
+    font-weight: 400 700;
+    src: url('fonts/ArchivoNarrow-VariableFont_wght.ttf');
 }
 
 @font-face {
-    font-family: AvantGarde-GothicBook;
-    src: url('fonts/AvantGardeGothicC-Book.otf');
+    font-family: 'Archivo Narrow';
+    font-style: italic;
+    font-weight: 400 700;
+    src: url('fonts/ArchivoNarrow-Italic-VariableFont_wght.ttf');
 }
 
 @font-face {
-    font-family: AvantGarde-Light;
-    src: url('fonts/AvantGardeXLight.otf');
+    font-family: Jost;
+    font-style: normal;
+    font-weight: 100 900;
+    src: url('fonts/Jost-VariableFont_wght.ttf');
 }
 
 @font-face {
-    font-family: AvantGarde-Thin;
-    src: url('fonts/AvantGarde-Thin.ttf');
+    font-family: Jost;
+    font-style: italic;
+    font-weight: 100 900;
+    src: url('fonts/Jost-Italic-VariableFont_wght.ttf');
 }
 
 @font-face {
-    font-family: AvantGarde-ExtraLight;
-    src: url('fonts/AvantGardeExtLitITCTT.woff');
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 300 800;
+    font-stretch: 75% 100%;
+    src: url('fonts/OpenSans-VariableFont_wdth,wght.ttf');
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: 300 800;
+    font-stretch: 75% 100%;
+    src: url('fonts/OpenSans-Italic-VariableFont_wdth,wght.ttf');
+}
+
+@font-face {
+    font-family: Questrial;
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/Questrial-Regular.ttf');
 }
 
 @font-face {
@@ -92,40 +142,8 @@
 }
 
 @font-face {
-    font-family: Quicksand;
-    src: url('fonts/Quicksand.ttf');
-}
-
-@font-face {
-    font-family: QuicksandLight;
-    font-weight: 300;
-    src: url('fonts/Quicksand.ttf');
-}
-
-@font-face {
-    font-family: QuicksandBold;
-    font-weight: 800;
-    src: url('fonts/Quicksand.ttf');
-}
-
-@font-face {
-    font-family: Raleway;
-    src: url('fonts/Raleway.ttf');
-}
-
-@font-face {
-    font-family: RalewayItalic;
-    src: url('fonts/Raleway-Italic.ttf');
-}
-
-@font-face {
-    font-family: Roboto;
-    src: url('fonts/RobotoFlex.ttf');
-}
-
-@font-face {
-    font-family: Recursive;
-    src: url('fonts/Recursive.ttf');
+    font-family: DIN-BLACK;
+    src: url('fonts/DIN-Black.otf');
 }
 
 @font-face {
@@ -154,6 +172,13 @@
     font-style: italic;
     font-weight: 300;
     src: url('fonts/HelveticaNeueLightItalic.ttf');
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    font-style: italic;
+    font-weight: 300;
+    src: url('fonts/helvetica-46-light-italic-587ebdb0ea724.ttf');
 }
 
 @font-face {
@@ -220,4 +245,228 @@
     font-style: normal;
     font-weight: 700;
     src: url('fonts/helvetica-75-bold-outline-587ebe00b76ba.ttf');
+}
+
+@font-face {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 75% 100%;
+    src: url('fonts/Roboto-VariableFont_wdth,wght.ttf');
+}
+
+@font-face {
+    font-family: Roboto;
+    font-style: italic;
+    font-weight: 100 900;
+    font-stretch: 75% 100%;
+    src: url('fonts/Roboto-Italic-VariableFont_wdth,wght.ttf');
+}
+
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: normal;
+    font-weight: 100 900;
+    src: url('fonts/RobotoCondensed-VariableFont_wght.ttf');
+}
+
+@font-face {
+    font-family: 'Roboto Condensed';
+    font-style: italic;
+    font-weight: 100 900;
+    src: url('fonts/RobotoCondensed-Italic-VariableFont_wght.ttf');
+}
+
+@font-face {
+    font-family: 'Roboto Flex';
+    font-style: normal;
+    font-weight: 100 1000;
+    font-stretch: 25% 151%;
+    src: url('fonts/RobotoFlex.ttf');
+}
+
+@font-face {
+    font-family: Recursive;
+    src: url('fonts/Recursive.ttf');
+}
+
+@font-face {
+    font-family: Quicksand;
+    src: url('fonts/Quicksand.ttf');
+}
+
+@font-face {
+    font-family: QuicksandLight;
+    font-weight: 300;
+    src: url('fonts/Quicksand.ttf');
+}
+
+@font-face {
+    font-family: QuicksandBold;
+    font-weight: 800;
+    src: url('fonts/Quicksand.ttf');
+}
+
+@font-face {
+    font-family: Raleway;
+    src: url('fonts/Raleway.ttf');
+}
+
+@font-face {
+    font-family: RalewayItalic;
+    src: url('fonts/Raleway-Italic.ttf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Bk BT';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/Avant Garde Book BT.ttf');
+}
+
+@font-face {
+    font-family: 'Avant Garde BQ';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/AvantGardeBQ-Book.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde BQ';
+    font-style: normal;
+    font-weight: 600;
+    src: url('fonts/AvantGardeBQ-DemiBold.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde BQ Condensed';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/AvantGardeCondensedBQ-Book.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde BQ Condensed';
+    font-style: normal;
+    font-weight: 500;
+    src: url('fonts/AvantGardeCondensedBQ-Medium.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde BQ Condensed';
+    font-style: normal;
+    font-weight: 600;
+    src: url('fonts/AvantGardeCondensedBQ-DemiBold.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Demi';
+    font-style: normal;
+    font-weight: 600;
+    src: url('fonts/AvantGarde-Demi.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Demi BQ';
+    font-style: normal;
+    font-weight: 600;
+    src: url('fonts/AvantGardeDemi.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Extra Light';
+    font-style: normal;
+    font-weight: 200;
+    src: url('fonts/AvantGardeExtLitITCTT.woff');
+}
+
+@font-face {
+    font-family: 'Avant Garde Gothic';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/AvantGarde-Bold.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Gothic Condensed';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/AvantGarde-CondBook.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Gothic Condensed';
+    font-style: normal;
+    font-weight: 500;
+    src: url('fonts/AvantGarde-CondMedium.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Gothic Condensed';
+    font-style: normal;
+    font-weight: 600;
+    src: url('fonts/AvantGarde-CondDemi.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Gothic Condensed';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/AvantGarde-CondBold.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde Gothic C';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/AvantGardeGothicC-Book.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde LT';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/AvantGardeLT-Book.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde LT';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/AvantGardeLT-Bold.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde LT Condensed';
+    font-style: normal;
+    font-weight: 400;
+    src: url('fonts/AvantGardeLT-CondBook.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde LT Condensed';
+    font-style: normal;
+    font-weight: 500;
+    src: url('fonts/AvantGardeLT-CondMedium.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde LT Condensed';
+    font-style: normal;
+    font-weight: 600;
+    src: url('fonts/AvantGardeLT-CondDemi.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde LT Condensed';
+    font-style: normal;
+    font-weight: 700;
+    src: url('fonts/AvantGardeLT-CondBold.otf');
+}
+
+@font-face {
+    font-family: 'Avant Garde XLight';
+    font-style: normal;
+    font-weight: 300;
+    src: url('fonts/AvantGardeXLight.otf');
 }
