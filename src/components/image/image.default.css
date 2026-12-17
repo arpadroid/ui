@@ -144,9 +144,7 @@ arpa-image {
     }
 }
 
-/**
- * Image Sizes
- */
+/* -- Image Sizes -- */
 
 .image--square {
     img {
@@ -190,20 +188,14 @@ arpa-image {
     }
 }
 
-/**
-    * Loading
-    */
-
+/* -- Loading -- */
 arpa-image.image--loading {
     img {
         opacity: 0;
     }
 }
 
-/**
-    * Loaded
-    */
-
+/* -- Loaded -- */
 arpa-image.image--loaded {
     img {
         position: relative;
@@ -225,9 +217,7 @@ arpa-image.image--loaded {
     }
 }
 
-/**
-    * Error
-    */
+/* -- Error -- */
 arpa-image.image--error {
     circular-spinner {
         display: none;
@@ -237,4 +227,16 @@ arpa-image.image--error {
         color: rgb(177 35 0 / 60%);
         background-color: var(--color-error-light);
     }
+}
+
+arpa-image[inline] {
+    float: left;
+    margin-right: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+arpa-image[inline-right] {
+    float: right;
+    margin-bottom: 1rem;
+    margin-left: 1.5rem;
 }

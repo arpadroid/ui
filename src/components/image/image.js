@@ -481,8 +481,8 @@ class ArpaImage extends ArpaElement {
                 css += `width: ${width}px;`;
                 css += 'height: auto;';
             } else {
-                css = `max-width: 100%; 
-                width: ${width}px;
+                css = `max-width: ${width}px; 
+                width: 100%;
                 height: auto;`;
             }
             addCssRule(`.${className}.${className}`, css);

@@ -28,6 +28,37 @@ export class ArpaPortal extends HTMLElement {
         this._initializePortal();
     }
 
+    /**
+     * @param {ArpaPortalConfigType} config
+     */
+    setConfig(config) {
+        /** @type {ArpaPortalConfigType} */
+        this._config = mergeObjects(this.getDefaultConfig(), config);
+    }
+
+    getDefaultConfig() {
+        return {};
+    }
+
+    /**
+     * @param {string} name
+     * @returns {unknown}
+     */
+    getProp(name) {
+        return getProp(this, name);
+    }
+
+    getElement() {
+        let element = getArpaElement(this);
+        if (!element) {
+            const zone = getZone(this);
+            if (zone) {
+                element = getArpaElement(zone);
+            }
+        }
+        return element;
+    }
+
     _initializeContent() {
         this.template = this.querySelector('template');
         this.template?.remove();
@@ -43,41 +74,8 @@ export class ArpaPortal extends HTMLElement {
         if (!this.minWidth && !this.maxWidth) return;
         const query = this.buildQuery(this.minWidth, this.maxWidth);
         this.mql = window.matchMedia(query);
-        this.mql.addEventListener('change', this.onBreakpointChange);
         this.onBreakpointChange({ matches: this.mql.matches, isInitial: true });
         this.initialized = true;
-    }
-
-    /**
-     * @param {ArpaPortalConfigType} config
-     */
-    setConfig(config) {
-        /** @type {ArpaPortalConfigType} */
-        this._config = mergeObjects(this.getDefaultConfig(), config);
-    }
-
-    /**
-     * Returns the value of a property from the element's configuration or attributes.
-     * @param {string} name
-     * @returns {any}
-     */
-    getProp(name) {
-        return getProp(this, name);
-    }
-
-    getDefaultConfig() {
-        return {};
-    }
-
-    getElement() {
-        let element = getArpaElement(this);
-        if (!element) {
-            const zone = getZone(this);
-            if (zone) {
-                element = getArpaElement(zone);
-            }
-        }
-        return element;
     }
 
     /**
@@ -93,17 +91,32 @@ export class ArpaPortal extends HTMLElement {
         return parts.join(' and ') || 'all';
     }
 
-    /**
-     * @param {ArpaElementContentNodeType} element
-     * @returns {LocatorPlaceholderType}
-     */
-    createPlaceholder(element) {
-        /** @type {LocatorPlaceholderType} */
-        const node = document.createElement('span');
-        node.style.display = 'none';
-        node.placeholderElement = element;
-        node.classList.add('portal-placeholder');
-        return node;
+    connectedCallback() {
+        this.mql?.addEventListener('change', this.onBreakpointChange);
+    }
+
+    disconnectedCallback() {
+        this.mql?.removeEventListener('change', this.onBreakpointChange);
+    }
+
+    /** @param {MediaQueryListEvent | { matches: boolean, isInitial: boolean }} event */
+    async onBreakpointChange(event) {
+        const isMatch = event.matches;
+        this.elements = this.initializePortalElements();
+        this.element = await this.getElement();
+
+        if (isMatch && !this.elements.length) {
+            await this.element?.promise;
+            this.elements = this.initializePortalElements();
+        }
+        if (!this.elements?.length && !this.template && !this._childNodes?.length) {
+            return;
+        }
+        if (isMatch) {
+            this.addContent(this.elements);
+        } else {
+            this.removeContent(this.elements);
+        }
     }
 
     /**
@@ -125,24 +138,17 @@ export class ArpaPortal extends HTMLElement {
         return elements;
     }
 
-    /** @param {MediaQueryListEvent | { matches: boolean, isInitial: boolean }} event */
-    async onBreakpointChange(event) {
-        const isMatch = event.matches;
-        this.elements = this.initializePortalElements();
-        this.element = await this.getElement();
-
-        if (isMatch && !this.elements.length) {
-            await this.element?.promise;
-            this.elements = this.initializePortalElements();
-        }
-        if (!this.elements?.length && !this.template && !this._childNodes?.length) {
-            return;
-        }
-        if (isMatch) {
-            this.addContent(this.elements);
-        } else {
-            this.removeContent(this.elements);
-        }
+    /**
+     * @param {ArpaElementContentNodeType} element
+     * @returns {LocatorPlaceholderType}
+     */
+    createPlaceholder(element) {
+        /** @type {LocatorPlaceholderType} */
+        const node = document.createElement('span');
+        node.style.display = 'none';
+        node.placeholderElement = element;
+        node.classList.add('portal-placeholder');
+        return node;
     }
 
     /**
@@ -186,10 +192,6 @@ export class ArpaPortal extends HTMLElement {
             const { placeholder } = el.locator || {};
             placeholder?.before(el);
         });
-    }
-
-    disconnectedCallback() {
-        this.mql?.removeEventListener('change', this.onBreakpointChange);
     }
 }
 
