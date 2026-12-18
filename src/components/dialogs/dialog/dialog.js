@@ -10,12 +10,16 @@ import { attrString, dummySignal, defineCustomElement, listen } from '@arpadroid
 
 const html = String.raw;
 class Dialog extends ArpaElement {
-    /** @type {DialogConfigType} */
-    _config = this._config;
-
     ////////////////////////////
     // #region Initialization
     ////////////////////////////
+
+    /** @param {DialogConfigType} config */
+    constructor(config) {
+        super(config);
+        /** @type {Dialogs | null} */
+        this.dialogs = this.closest('arpa-dialogs');
+    }
 
     /**
      * Returns default config.
@@ -219,7 +223,7 @@ class Dialog extends ArpaElement {
 
     async $initializeNodes() {
         this.preloader = this.querySelector('.dialog__preloader');
-        const { promise } = this._config;
+        const { promise } = this._config || {};
         promise?.finally(() => {
             this.preloader?.remove();
         });

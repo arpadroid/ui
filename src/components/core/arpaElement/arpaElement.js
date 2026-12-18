@@ -12,15 +12,9 @@
 import { attrString, camelToDashed, dashedToCamel, getStringBetween, mergeObjects } from '@arpadroid/tools';
 import { defineCustomElement, attr, bind, classNames, DomBatcherTool } from '@arpadroid/tools';
 import { I18nTool, I18n } from '@arpadroid/i18n';
-
 import { hasZone, sanitizeAttributes, hasContent } from './helper/arpaElement.helper';
-import {
-    getCallbackProp,
-    getPropWithFallback,
-    hasPropWithFallback
-} from './helper/arpaElementProps.helper.js';
-import { hasProp, getProp, setProp, getArrayProp } from './helper/arpaElementProps.helper.js';
-
+import { getCallbackProp, getPropWithFallback, setProp } from './helper/arpaElementProps.helper.js';
+import { hasProp, getProp, hasPropWithFallback, getArrayProp } from './helper/arpaElementProps.helper.js';
 import { renderTemplate, getClass, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper';
 import { selectTemplates, spawnNode, computeBlueprint } from './helper/arpaElementTemplate.helper';
 import { applyTemplateListeners } from './helper/arpaElementTemplate.helper';
@@ -76,6 +70,9 @@ class ArpaElement extends HTMLElement {
      */
     constructor(config) {
         super();
+        /** @type {ArpaElementConfigType & Record<string, any>} */
+        this._config = config || {};
+        this._childNodes = /** @type {Node[]} */ ([]);
         /** @type {Record<string, ArpaElementListenerPayloadType>} */
         this.templateListeners = {};
         this.promise = this.getPromise();
@@ -84,7 +81,7 @@ class ArpaElement extends HTMLElement {
         this._initializeTemplates();
         this._initializeContent();
         this.$initialize();
-        const { renderOnConnected } = this._config;
+        const { renderOnConnected } = this._config || {};
         if (!renderOnConnected) {
             this.initializeArpaElement();
         }
@@ -152,7 +149,7 @@ class ArpaElement extends HTMLElement {
      * @param {Record<string, unknown>} [config]
      * @returns {ArpaElementConfigType}
      */
-    getDefaultConfig(config = this.config || {}) {
+    getDefaultConfig(config = this._config || {}) {
         /** @type {ArpaElementConfigType} */
         const defaultConfig = {
             className: '',
@@ -177,9 +174,7 @@ class ArpaElement extends HTMLElement {
      * @returns {(Element | Node)[]} The template for the element.
      */
     getChildElements() {
-        return Array.from(this._childNodes || []).filter(node => {
-            return node instanceof Element || node instanceof Node;
-        });
+        return Array.from(this._childNodes || []);
     }
 
     getVariant() {
@@ -357,7 +352,7 @@ class ArpaElement extends HTMLElement {
      */
     getTemplateVars() {
         const { templateVars = {} } = this._config;
-        return templateVars || {};
+        return (typeof templateVars === 'function' ? templateVars() : templateVars) || {};
     }
 
     getNodesConfig() {
@@ -744,7 +739,8 @@ class ArpaElement extends HTMLElement {
      * @returns {void}
      */
     deleteProperty(name) {
-        delete this._config[dashedToCamel(name)];
+        const property = /** @type {keyof typeof this._config} */ (dashedToCamel(name));
+        delete this._config[property];
         this.removeAttribute(name);
     }
 
@@ -982,10 +978,11 @@ class ArpaElement extends HTMLElement {
         const { attributeList = [], attributes: configAttr = {} } = this._config;
         /** @type {Record<string, unknown>} */
         const attributes = { ...configAttr };
+        const config = /** @type {Record<string, unknown>} */ (this._config);
         attributeList.forEach(
             /** @param {string} attrName */ attrName => {
-                if (!this.hasAttribute(attrName) && typeof this._config[attrName] !== 'undefined') {
-                    attributes[camelToDashed(attrName)] = this._config[attrName];
+                if (!this.hasAttribute(attrName) && typeof config[attrName] !== 'undefined') {
+                    attributes[camelToDashed(attrName)] = config[attrName];
                 }
             }
         );

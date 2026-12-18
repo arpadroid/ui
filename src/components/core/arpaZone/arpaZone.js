@@ -20,7 +20,8 @@ class ArpaZone extends HTMLElement {
      */
     constructor(config) {
         super();
-
+        /** @type {ArpaElement | null} */
+        this.element = null;
         this.initialized = false;
         this.promise = new Promise((resolve, reject) => {
             this.resolvePromise = resolve;

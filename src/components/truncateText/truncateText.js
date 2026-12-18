@@ -9,6 +9,13 @@ import { $attr, classNames, defineCustomElement } from '@arpadroid/tools';
 
 const html = String.raw;
 class TruncateText extends ArpaElement {
+    /** @type {Node[]} */
+    _childNodes = this._childNodes || [];
+    /** @type {import('../core/arpaElement/arpaElement.types').ArpaElementContentNodeType | null} */
+    contentNode = this.contentNode;
+    /** @type {IconButton | undefined} */
+    miniButton;
+
     /**
      * Returns the default component config.
      * @returns {TruncateTextConfigType}
@@ -151,7 +158,10 @@ class TruncateText extends ArpaElement {
             if (!(node instanceof HTMLElement)) return true;
             return Boolean(!node.classList?.contains('iconButton'));
         });
-        this._textContent = childNodes.map(node => node.textContent || '').join('').trim();
+        this._textContent = childNodes
+            .map(node => node.textContent || '')
+            .join('')
+            .trim();
         this._childNodes = childNodes;
         if (this.canTruncate()) {
             this.reRender();
@@ -266,7 +276,7 @@ class TruncateText extends ArpaElement {
         this.button = /** @type {ArpaButton} */ (this.nodes.button);
         this.button?.setLabel?.(this.getProp('lblShow'));
         this.button?.setProp?.('rhsIcon', this.getProp('icon'));
-        this.miniButton = this.nodes.miniButton;
+        this.miniButton = /** @type {IconButton | undefined} */ (this.nodes.miniButton);
 
         this.miniButton?.setTooltip(this.getProp('lblShow'));
         this.miniButton?.setIcon(this.getProp('icon'));
@@ -287,7 +297,7 @@ class TruncateText extends ArpaElement {
         this.button?.setLabel(this.getProp('lblHide'));
         this.button?.setProp('rhsIcon', this.getProp('iconHide'));
 
-        this.miniButton = this.nodes.miniButton;
+        this.miniButton = /** @type {IconButton | undefined} */ (this.nodes.miniButton);
         this.miniButton?.setIcon(this.getProp('iconHide'));
         this.miniButton?.setTooltip(this.getProp('lblHide'));
 

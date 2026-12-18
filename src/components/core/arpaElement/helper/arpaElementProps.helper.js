@@ -51,7 +51,11 @@ export function normalizePropValue(value) {
  * @param {Record<string, unknown>} [config]
  * @returns {string | unknown}
  */
-export function getProp(element, name, config = element._config ?? {}) {
+export function getProp(
+    element,
+    name,
+    config = /** @type {Record<string, unknown>} */ (element._config ?? {})
+) {
     const configName = dashedToCamel(name);
     let rv;
     rv =

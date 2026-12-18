@@ -233,7 +233,7 @@ export function registerTemplateEventListener(element, attr, value) {
     if (typeof fn !== 'function') return null;
     const cacheKey = `${attr}:${value}`;
     if (element.templateListeners && typeof element?.templateListeners?.[cacheKey] === 'undefined') {
-        const bound = fn.bind(element);
+        const bound = /** @type {(event: Event) => void | null} */ (fn.bind(element));
         element.templateListeners[cacheKey] = {
             fn: bound,
             attr,
@@ -602,7 +602,9 @@ export async function handleDefer(arpaElement, arpaNode, deferFn, name) {
     await new Promise(resolve => requestAnimationFrame(resolve));
     let rv = undefined;
     if (typeof deferFn === 'string') {
-        deferFn = arpaElement?.[/** @type {keyof ArpaElement} */ (deferFn)];
+        const candidate = arpaElement[/** @type {keyof ArpaElement} */ (deferFn)];
+        if (typeof candidate !== 'function') return true;
+        deferFn = /** @type {(payload: { arpaNode: ArpaNode, name: string }) => any} */ (candidate);
     }
 
     if (typeof deferFn === 'function') {

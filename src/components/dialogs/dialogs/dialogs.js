@@ -38,7 +38,7 @@ class Dialogs extends ArpaElement {
     }
 
     getDialogs() {
-        return Array.from(this.querySelectorAll(this._config.dialogTypes.join(',')));
+        return Array.from(this.querySelectorAll(this._config?.dialogTypes?.join(',')));
     }
 
     /**
