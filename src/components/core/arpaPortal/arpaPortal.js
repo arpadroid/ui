@@ -11,19 +11,16 @@ import { getArpaElement, getZone } from '../arpaElement/helper/arpaElement.helpe
 import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper';
 
 export class ArpaPortal extends HTMLElement {
-    /** @type {Node[]} */
-    _childNodes = [];
-
     /** @param {ArpaPortalConfigType} config */
     constructor(config) {
         super();
+        /** @type {Node[]} */
+        this._childNodes = [];
         this.onBreakpointChange = this.onBreakpointChange.bind(this);
         this.setConfig(config);
-
-        this.signal = dummySignal;
         this.on = dummyListener;
+        this.signal = dummySignal;
         observerMixin(this);
-
         this._initializeContent();
         this._initializePortal();
     }
@@ -74,7 +71,7 @@ export class ArpaPortal extends HTMLElement {
         if (!this.minWidth && !this.maxWidth) return;
         const query = this.buildQuery(this.minWidth, this.maxWidth);
         this.mql = window.matchMedia(query);
-        this.onBreakpointChange({ matches: this.mql.matches, isInitial: true });
+        this.onBreakpointChange();
         this.initialized = true;
     }
 
@@ -99,8 +96,8 @@ export class ArpaPortal extends HTMLElement {
         this.mql?.removeEventListener('change', this.onBreakpointChange);
     }
 
-    /** @param {MediaQueryListEvent | { matches: boolean, isInitial: boolean }} event */
-    async onBreakpointChange(event) {
+    /** @param {MediaQueryListEvent | { matches?: boolean }} event */
+    async onBreakpointChange(event = { matches: this.mql?.matches }) {
         const isMatch = event.matches;
         this.elements = this.initializePortalElements();
         this.element = await this.getElement();
@@ -164,6 +161,10 @@ export class ArpaPortal extends HTMLElement {
         this.append(...this._childNodes);
         this.append(...elements);
         this.element && applyTemplateListeners?.(this.element, undefined, this);
+
+        await this.element?.onRendered?.({ patient: true });
+        await this.element?.promise;
+
         this.signal('connect', {
             elements,
             childNodes: [...this._childNodes]

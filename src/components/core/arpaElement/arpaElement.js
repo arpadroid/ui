@@ -992,7 +992,6 @@ class ArpaElement extends HTMLElement {
     }
 
     /**
-     * Renders the element.
      * @param {string} [template] - The template to render.
      * @returns {Promise<boolean>} - Returns true when rendering is complete.
      */
@@ -1092,7 +1091,6 @@ class ArpaElement extends HTMLElement {
     }
 
     /**
-     * Renders a child element.
      * @param {string} name
      * @param {ArpaNodeConfigType} [options]
      * @param {Record<string, string | boolean>} [attributes]
@@ -1103,7 +1101,6 @@ class ArpaElement extends HTMLElement {
     }
 
     /**
-     * Renders a node.
      * @param {string} name
      * @param {ArpaNodeConfigType} [options]
      * @param {Record<string, string | boolean>} [attributes]
@@ -1114,14 +1111,18 @@ class ArpaElement extends HTMLElement {
     }
 
     /**
-     * Renders the template for the element.
      * @param {string} template
-     * @param {Record<string, unknown>} [vars] - The variables to use in the template.
-     * @returns {string} The rendered template.
+     * @param {Record<string, unknown>} [vars]
+     * @returns {string}
      */
     renderTemplate(template, vars = this.getTemplateVars()) {
         this.templateVars = vars;
-        return renderTemplate(this, template, vars);
+        const rv = renderTemplate(this, template, vars);
+        const { preprocessTemplate } = this._config;
+        if (typeof preprocessTemplate === 'function') {
+            return preprocessTemplate(rv);
+        }
+        return rv;
     }
 
     $renderTemplate() {

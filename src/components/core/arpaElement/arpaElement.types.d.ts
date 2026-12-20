@@ -21,6 +21,7 @@ export type ArpaElementConfigType = {
     templateTypes?: TemplateContentMode[];
     templateVars?: Record<string, unknown> | (() => Record<string, unknown>);
     variant?: string;
+    preprocessTemplate?: (template: string) => string;
 };
 
 export type ArpaElementBluePrintType = string | (() => string);
