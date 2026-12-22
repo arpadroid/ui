@@ -991,13 +991,16 @@ class ArpaElement extends HTMLElement {
         }
     }
 
+    /** @type {string} */
+    preRendered = '';
+
     /**
      * @param {string} [template] - The template to render.
      * @returns {Promise<boolean>} - Returns true when rendering is complete.
      */
     async render(template = '') {
         const { fastRender } = this._config;
-        const content = this.renderTemplate(template);
+        const content = this.preRendered || this.renderTemplate(template);
         if (fastRender) {
             await this._innerHTML(content);
             return true;
@@ -1111,11 +1114,11 @@ class ArpaElement extends HTMLElement {
     }
 
     /**
-     * @param {string} template
+     * @param {string} [template]
      * @param {Record<string, unknown>} [vars]
      * @returns {string}
      */
-    renderTemplate(template, vars = this.getTemplateVars()) {
+    renderTemplate(template = '', vars = this.getTemplateVars()) {
         this.templateVars = vars;
         const rv = renderTemplate(this, template, vars);
         const { preprocessTemplate } = this._config;
