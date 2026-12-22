@@ -17,7 +17,7 @@ millions of years before the Earth existed. Yet here you are, a collection of st
 up at the night sky and wondering about your origins. The universe is as much within you as it is outside of
 you.`;
 
-const shortText = 'In the vast expanse of the cosmos, stars are born from clouds of dust.';
+const shortText = 'In the vast expanse of the cosmos, stars are born from compressed clouds of dust and gas.';
 
 /** @type {Meta} */
 const TruncateTextStory = {
