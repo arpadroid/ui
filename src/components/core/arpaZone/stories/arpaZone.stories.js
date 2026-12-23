@@ -5,6 +5,7 @@
  * @typedef {import('@storybook/web-components-vite').StoryObj<ArpaZoneConfigType>} Story
  */
 import { expect, waitFor } from 'storybook/test';
+import '../../arpaNode/stories/testNode.js';
 
 const html = String.raw;
 

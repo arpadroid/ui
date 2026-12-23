@@ -7,6 +7,7 @@
 
 import { expect, waitFor } from 'storybook/test';
 import { $attr } from '@arpadroid/tools';
+import './testNode.js';
 
 const html = String.raw;
 
