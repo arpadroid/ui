@@ -1,5 +1,3 @@
-import '@arpadroid/module/types';
-
 export {
     ArpaElementConfigType,
     TemplateContentMode,

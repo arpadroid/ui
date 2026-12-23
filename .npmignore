@@ -1,2 +1,7 @@
 node_modules/
 junit.xml
+dist/test-assets/
+dist/demo.html
+dist/@types/**/*.test.d.ts
+dist/@types/**/*.stories.d.ts
+dist/@types/**/stories/

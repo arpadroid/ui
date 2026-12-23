@@ -3,27 +3,48 @@
     "version": "0.0.1",
     "description": "A UI library of web components",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./dist/arpadroid-ui.js"
         }
     },
+    "main": "./dist/arpadroid-ui.js",
     "types": "./dist/@types/types.compiled.d.ts",
+    "customElements": "./custom-elements.json",
     "type": "module",
+    "sideEffects": true,
+    "files": [
+        "dist/arpadroid-ui.js",
+        "dist/@types",
+        "!dist/@types/**/*.test.*",
+        "!dist/@types/**/*.stories.*",
+        "!dist/@types/**/stories",
+        "dist/i18n",
+        "dist/themes",
+        "dist/material-symbols",
+        "src/arpadroid.config.js",
+        "custom-elements.json",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
     "scripts": {
         "b": "npm run build -- --slim",
         "build": "arpadroid-build --minify",
-        "clean:build": "npm run clean && npm install",
+        "clean:build": "npm run clean && npm install --dry-run=false && npm run build",
         "clean": "arpadroid-clean",
         "initialize": "arpadroid-initialize",
         "dev": "arpadroid-build --watch --storybook",
         "watch": "arpadroid-build --watch",
+        "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
         "test:jest": "../module/node_modules/.bin/jest",
         "build:manifest": "arpadroid-manifest",
         "build:manifest:storybook": "arpadroid-manifest --mode=storybook",
-        "check:types": "arpadroid-check-types"
+        "check:types": "arpadroid-check-types",
+        "prepublishOnly": "npm run clean && npm install --dry-run=false && npm run build && npm run check:types && npm run lint && npm test"
     },
     "repository": {
         "type": "git",
@@ -40,16 +61,22 @@
         "url": "https://github.com/arpadroid/ui/issues"
     },
     "homepage": "https://github.com/arpadroid/ui#readme",
+    "engines": {
+        "node": ">=22.22.0",
+        "npm": ">=10.9.3"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "devDependencies": {
+        "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
-        "@arpadroid/i18n": "file:../i18n",
-        "@arpadroid/module": "file:../module",
-        "@arpadroid/tools": "file:../tools"
+        "@arpadroid/i18n": "^1.0.6",
+        "@arpadroid/tools": "^0.1.0"
     },
     "dependencies": {
         "material-symbols": "^0.46.0"
-    },
-    "customElements": "dist/custom-elements.json"
+    }
 }
