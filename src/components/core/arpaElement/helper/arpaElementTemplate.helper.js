@@ -246,7 +246,7 @@ export function registerTemplateEventListener(element, attr, value) {
 /**
  * @param {ArpaElement} element
  * @param {ArpaElementListenerPayloadType[]} [listeners]
- * @param {HTMLElement} [container]
+ * @param {Element} [container]
  */
 export async function applyTemplateListeners(element, listeners, container = element) {
     await element.onRendered({ patient: true });
