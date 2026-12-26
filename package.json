@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/ui",
-    "version": "0.0.2",
+    "version": "1.1.0",
     "description": "A UI library of web components",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
@@ -73,18 +73,17 @@
         "access": "public"
     },
     "devDependencies": {
-        "@arpadroid/i18n": "^1.0.8",
         "@arpadroid/module": "file:../module",
-        "@arpadroid/signals": "^0.0.2",
-        "@arpadroid/tools": "^0.1.2",
-        "@arpadroid/tools-iso": "^0.0.4",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
-        "@arpadroid/i18n": "^1.0.8",
-        "@arpadroid/tools": "^0.1.2"
+        "@arpadroid/i18n": "^1.1.0",
+        "@arpadroid/tools": "^1.1.0"
     },
     "dependencies": {
         "material-symbols": "^0.46.0"
+    },
+    "allowScripts": {
+        "file:../../../module": true
     }
 }

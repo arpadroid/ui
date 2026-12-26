@@ -1,6 +1,6 @@
 # README - **_`@arpadroid/ui`_**
 
-![version](https://img.shields.io/badge/version-0.0.1-lightblue)
+![version](https://img.shields.io/badge/version-1.1.0-lightblue)
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
@@ -48,8 +48,8 @@ This package is not a framework adapter, virtual DOM, server-rendering package, 
 Runtime consumers need:
 
 - A modern browser with `HTMLElement`, `customElements`, `MutationObserver`, `DocumentFragment`, and the standard DOM APIs
-- `@arpadroid/i18n` `^1.0.5`
-- `@arpadroid/tools` `^0.1.0`
+- `@arpadroid/i18n` `^1.1.0`
+- `@arpadroid/tools` `^1.1.0`
 
 Package installation and development are supported with Node.js 22.22 or newer and npm 10.9.3 or newer.
 
@@ -58,7 +58,7 @@ Package installation and development are supported with Node.js 22.22 or newer a
 ## Installation
 
 ```bash
-npm install @arpadroid/ui @arpadroid/i18n@^1.0.5 @arpadroid/tools@^0.1.0
+npm install @arpadroid/ui @arpadroid/i18n@^1.1.0 @arpadroid/tools@^1.1.0
 ```
 
 ## Quick Start

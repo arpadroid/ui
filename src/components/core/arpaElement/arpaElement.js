@@ -1013,6 +1013,7 @@ class ArpaElement extends HTMLElement {
         }
         this.renderContainer.renderContainerElement = this;
         this.renderContainer.innerHTML = content;
+
         await this.waitForArpaNodes();
         await this.waitForNodes();
         await this.batcher?.append(this, this.renderContainer.childNodes, {
