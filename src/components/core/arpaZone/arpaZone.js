@@ -6,6 +6,7 @@
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
 import { getArpaElement } from '../arpaElement/helper/arpaElement.helper';
 import { getProp } from '../arpaElement/helper/arpaElementProps.helper.js';
+import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper';
 import ArpaElement from '../arpaElement/arpaElement.js';
 
 export const LOST_ZONES = new Set();
@@ -116,6 +117,8 @@ class ArpaZone extends HTMLElement {
         /** @type {Element | undefined | null} */
         let zoneElement = this.selectZoneElement() || (await this.findZoneElement());
         if (zoneElement) {
+            const constructor = customElements.get(zoneElement.localName);
+            if (constructor && !(zoneElement instanceof constructor)) customElements.upgrade(zoneElement);
             'promise' in zoneElement && (await zoneElement.promise);
             const target = await this.getZoneTarget(zoneElement);
             if (target) {
@@ -326,6 +329,14 @@ class ArpaZone extends HTMLElement {
             }
         });
         this.resolve(true);
+
+        let owner = this.element;
+        while (owner) {
+            if (Object.keys(owner.templateListeners || {}).length) {
+                applyTemplateListeners(owner, undefined, zoneElement);
+            }
+            owner = getArpaElement(owner);
+        }
     }
 }
 
