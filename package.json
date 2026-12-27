@@ -38,6 +38,9 @@
         "build": "arpadroid-build --minify",
         "clean:build": "npm run clean && npm install --dry-run=false && npm run build",
         "clean": "arpadroid-clean",
+        "clean:projects": "arpadroid-clean-projects",
+        "install:projects": "arpadroid-install-projects",
+        "update:projects": "arpadroid-update-projects",
         "initialize": "arpadroid-initialize",
         "dev": "arpadroid-build --watch --storybook",
         "watch": "arpadroid-build --watch",
@@ -48,7 +51,7 @@
         "build:manifest": "arpadroid-manifest",
         "build:manifest:storybook": "arpadroid-manifest --mode=storybook",
         "check:types": "arpadroid-check-types",
-        "prepublishOnly": "npm run clean && npm install --dry-run=false && npm run build && npm run check:types && npm run lint && npm test"
+        "prepublishOnly": "arpadroid-prepublish"
     },
     "repository": {
         "type": "git",
