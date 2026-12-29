@@ -1,4 +1,4 @@
-import { DialogConfigType } from '../dialog/dialog.types';
+import { DialogConfigType } from '../dialog/dialog.types.js';
 
 export type ConfirmDialogConfigType = DialogConfigType & {
     confirmIcon?: string;

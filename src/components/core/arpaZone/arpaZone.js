@@ -1,12 +1,12 @@
 /**
- * @typedef {import('./arpaZone.types').ArpaZoneConfigType} ArpaZoneConfigType
+ * @typedef {import('./arpaZone.types.js').ArpaZoneConfigType} ArpaZoneConfigType
  * @typedef {import('@arpadroid/tools').MethodWriteType} MethodWriteType
- * @typedef {import('../arpaNode/arpaNode').ArpaElementContentNodeType} ArpaElementContentNodeType
+ * @typedef {import('../arpaNode/arpaNode.js').ArpaElementContentNodeType} ArpaElementContentNodeType
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
-import { getArpaElement } from '../arpaElement/helper/arpaElement.helper';
+import { getArpaElement } from '../arpaElement/helper/arpaElement.helper.js';
 import { getProp } from '../arpaElement/helper/arpaElementProps.helper.js';
-import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper';
+import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper.js';
 import ArpaElement from '../arpaElement/arpaElement.js';
 
 export const LOST_ZONES = new Set();
@@ -190,7 +190,7 @@ class ArpaZone extends HTMLElement {
     /**
      * Returns the zone container element for this zone.
      * @param {ArpaElement | HTMLElement | null} [container]
-     * @returns {import('../arpaNode/arpaNode').ArpaElementContentNodeType | null | undefined}
+     * @returns {import('../arpaNode/arpaNode.js').ArpaElementContentNodeType | null | undefined}
      */
     selectZoneElement(container = this.element) {
         const zoneName = this.getProp('name');
@@ -219,7 +219,7 @@ class ArpaZone extends HTMLElement {
 
     /**
      * Returns the target element for the zone, which is either specified by the 'zone-target' attribute or defaults to the zone element itself.
-     * @param {import('../arpaNode/arpaNode').ArpaElementContentNodeType} zoneElement
+     * @param {import('../arpaNode/arpaNode.js').ArpaElementContentNodeType} zoneElement
      * @returns {Promise<Element | null | undefined>}
      */
     async getZoneTarget(zoneElement) {

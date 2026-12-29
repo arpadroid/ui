@@ -1,8 +1,8 @@
 /**
- * @typedef {import('../../arpaNode/arpaNode.types').ArpaNodeConfigType} ArpaNodeConfigType
- * @typedef {import("../arpaElement").default} ArpaElement
- * @typedef {import("../../arpaNode/arpaNode").default} ArpaNode
- * @typedef {import("../../arpaZone/arpaZone").default} ArpaZone
+ * @typedef {import('../../arpaNode/arpaNode.types.js').ArpaNodeConfigType} ArpaNodeConfigType
+ * @typedef {import("../arpaElement.js").default} ArpaElement
+ * @typedef {import("../../arpaNode/arpaNode.js").default} ArpaNode
+ * @typedef {import("../../arpaZone/arpaZone.js").default} ArpaZone
  */
 
 import {} from '@arpadroid/tools';
@@ -26,7 +26,7 @@ export function isArpaElement(el) {
 
 /**
  * Returns the parent ArpaElement of the node.
- * @param {import('../arpaElement.types').ArpaElementContentNodeType} element
+ * @param {import('../arpaElement.types.js').ArpaElementContentNodeType} element
  * @returns {ArpaElement | null}
  */
 export function getArpaElement(element) {

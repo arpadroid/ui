@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./dialog.types').DialogConfigType} DialogConfigType
+ * @typedef {import('./dialog.types.js').DialogConfigType} DialogConfigType
  * @typedef {import('../dialogs/dialogs.js').default} Dialogs
  * @typedef {import('../../buttons/button/button.js').default} ArpaButton
  */

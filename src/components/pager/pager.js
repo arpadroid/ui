@@ -1,6 +1,6 @@
 /**
- * @typedef {import('./pager.types').PagerConfigType} PagerConfigType
- * @typedef {import('./pager.types').PagerUpdateCallbackType} PagerUpdateCallbackType
+ * @typedef {import('./pager.types.js').PagerConfigType} PagerConfigType
+ * @typedef {import('./pager.types.js').PagerUpdateCallbackType} PagerUpdateCallbackType
  */
 import { getURLParam, observerMixin, editURL, mergeObjects, sanitizeURL, classNames } from '@arpadroid/tools';
 import { defineCustomElement, dummySignal, dummyListener, dummyOff, mapHTML, $attr } from '@arpadroid/tools';
@@ -200,7 +200,7 @@ class Pager extends ArpaElement {
 
     /**
      * Computes the pager nodes.
-     * @returns {import('./pager.types').PagerComputeResult | null}
+     * @returns {import('./pager.types.js').PagerComputeResult | null}
      */
     computePager() {
         const currentPage = this.getCurrentPage();

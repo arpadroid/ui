@@ -1,7 +1,7 @@
 /**
- * @typedef {import('./inputCombo.types').InputComboConfigType} InputComboConfigType
- * @typedef {import('./inputCombo.types').InputComboNodeType} InputComboNodeType
- * @typedef {import('./inputCombo.types').InputComboInputType} InputComboInputType
+ * @typedef {import('./inputCombo.types.js').InputComboConfigType} InputComboConfigType
+ * @typedef {import('./inputCombo.types.js').InputComboNodeType} InputComboNodeType
+ * @typedef {import('./inputCombo.types.js').InputComboInputType} InputComboInputType
  */
 
 import { isIOsSafari, listen, mergeObjects, placeNode } from '@arpadroid/tools';

@@ -24,30 +24,36 @@ truncate-text[max-lines] {
     --max-lines: 1000000;
 
     .truncateText__content {
+        position: relative;
         display: -webkit-box;
-        flex-direction: row-reverse;
+        padding-right: 2.25rem;
         overflow: hidden;
+        -webkit-box-orient: vertical;
         -webkit-line-clamp: var(--max-lines);
         line-clamp: var(--max-lines);
-        -webkit-box-orient: vertical;
     }
 
     &:not([is-truncated]) {
         .truncateText__content {
-            display: contents;
+            display: block;
+            overflow: visible;
+            -webkit-line-clamp: unset;
+            line-clamp: unset;
         }
     }
 
     .truncateText__miniButton {
         --button-color: var(--grey-400);
 
-        float: right;
         display: inline-flex;
     }
 
+    /* Todo: Refactor styles and remove absolute positioning */
     .iconButton {
-        float: right;
-        margin: 0.25rem 0 0 0.25rem;
+        position: absolute;
+        top: 0.25rem;
+        right: 0;
+        margin: 0;
 
         .tooltip__content {
             padding: 0.125rem 0.75rem;
@@ -63,6 +69,10 @@ truncate-text[max-lines] {
 }
 
 truncate-text.truncateText--truncateLines:not([is-clamped]) {
+    .truncateText__content {
+        padding-right: 0;
+    }
+
     .truncateText__miniButton {
         display: none;
     }

@@ -1,11 +1,11 @@
 /**
- * @typedef {import('./arpaNode.types').ArpaNodeConfigType} ArpaNodeConfigType
- * @typedef {import('./arpaNode.types').ArpaNodeAttributesType} ArpaNodeAttributesType
- * @typedef {import('../arpaElement/arpaElement.types').ArpaElementContentNodeType} ArpaElementContentNodeType
+ * @typedef {import('./arpaNode.types.js').ArpaNodeConfigType} ArpaNodeConfigType
+ * @typedef {import('./arpaNode.types.js').ArpaNodeAttributesType} ArpaNodeAttributesType
+ * @typedef {import('../arpaElement/arpaElement.types.js').ArpaElementContentNodeType} ArpaElementContentNodeType
  */
 import { defineCustomElement, getAttributes, mergeObjects } from '@arpadroid/tools';
-import { getArpaElement } from '../arpaElement/helper/arpaElement.helper';
-import { renderChild, handleDefer } from '../arpaElement/helper/arpaElementTemplate.helper';
+import { getArpaElement } from '../arpaElement/helper/arpaElement.helper.js';
+import { renderChild, handleDefer } from '../arpaElement/helper/arpaElementTemplate.helper.js';
 import { evaluateProp, getProp } from '../arpaElement/helper/arpaElementProps.helper.js';
 import ArpaElement from '../arpaElement/arpaElement.js';
 class ArpaNode extends HTMLElement {

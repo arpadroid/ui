@@ -1,23 +1,23 @@
 /**
- * @typedef {import('./arpaElement.types').ArpaElementConfigType} ArpaElementConfigType
- * @typedef {import('./arpaElement.types').ArpaElementContentNodeType} ArpaElementContentNodeType
- * @typedef {import('./arpaElement.types').TemplateContentMode} TemplateContentMode
- * @typedef {import('../arpaNode/arpaNode.types').ArpaNodeConfigType} ArpaNodeConfigType
- * @typedef {import('./arpaElement.types').TemplatesType} TemplatesType
- * @typedef {import('./arpaElement.types').ArpaElementTemplateType} ArpaElementTemplateType
- * @typedef {import('./arpaElement.types').ArpaElementListenerPayloadType} ArpaElementListenerPayloadType
- * @typedef {import('../arpaNode/arpaNode').default} ArpaNode
- * @typedef {import('../arpaZone/arpaZone').default} ArpaZone
+ * @typedef {import('./arpaElement.types.js').ArpaElementConfigType} ArpaElementConfigType
+ * @typedef {import('./arpaElement.types.js').ArpaElementContentNodeType} ArpaElementContentNodeType
+ * @typedef {import('./arpaElement.types.js').TemplateContentMode} TemplateContentMode
+ * @typedef {import('../arpaNode/arpaNode.types.js').ArpaNodeConfigType} ArpaNodeConfigType
+ * @typedef {import('./arpaElement.types.js').TemplatesType} TemplatesType
+ * @typedef {import('./arpaElement.types.js').ArpaElementTemplateType} ArpaElementTemplateType
+ * @typedef {import('./arpaElement.types.js').ArpaElementListenerPayloadType} ArpaElementListenerPayloadType
+ * @typedef {import('../arpaNode/arpaNode.js').default} ArpaNode
+ * @typedef {import('../arpaZone/arpaZone.js').default} ArpaZone
  */
 import { attrString, camelToDashed, dashedToCamel, getStringBetween, mergeObjects } from '@arpadroid/tools';
 import { defineCustomElement, attr, bind, classNames, DomBatcherTool } from '@arpadroid/tools';
 import { I18nTool, I18n } from '@arpadroid/i18n';
-import { hasZone, sanitizeAttributes, hasContent } from './helper/arpaElement.helper';
+import { hasZone, sanitizeAttributes, hasContent } from './helper/arpaElement.helper.js';
 import { getCallbackProp, getPropWithFallback, setProp } from './helper/arpaElementProps.helper.js';
 import { hasProp, getProp, hasPropWithFallback, getArrayProp } from './helper/arpaElementProps.helper.js';
-import { renderTemplate, getClass, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper';
-import { selectTemplates, spawnNode, computeBlueprint } from './helper/arpaElementTemplate.helper';
-import { applyTemplateListeners } from './helper/arpaElementTemplate.helper';
+import { renderTemplate, getClass, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper.js';
+import { selectTemplates, spawnNode, computeBlueprint } from './helper/arpaElementTemplate.helper.js';
+import { applyTemplateListeners } from './helper/arpaElementTemplate.helper.js';
 
 const { arpaElementI18n } = I18nTool;
 

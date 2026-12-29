@@ -1,5 +1,5 @@
-import { ArpaNodeConfigType, LocatorType } from '../arpaNode/arpaNode.types';
-import ArpaElement, { ArpaNode } from './arpaElement';
+import { ArpaNodeConfigType, LocatorType } from '../arpaNode/arpaNode.types.js';
+import ArpaElement, { ArpaNode } from './arpaElement.js';
 
 export type ArpaElementConfigType = {
     attributeList?: string[]; // Attributes that must be printed if they exist in config

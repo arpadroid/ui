@@ -1,4 +1,4 @@
-import { ArpaElementConfigType } from '../../types';
+import { ArpaElementConfigType } from '../../types.js';
 
 export type PagerConfigType = ArpaElementConfigType & {
     ariaLabel?: string;

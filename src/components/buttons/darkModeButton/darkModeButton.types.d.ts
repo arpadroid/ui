@@ -1,4 +1,4 @@
-import { IconButtonConfigType } from '../iconButton/iconButton.types';
+import { IconButtonConfigType } from '../iconButton/iconButton.types.js';
 
 export type DarkModeButtonConfigType = IconButtonConfigType & {
     icon?: string;

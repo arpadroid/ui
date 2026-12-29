@@ -1,14 +1,14 @@
 /**
- * @typedef {import('../arpaNode/arpaNode.types').LocatorPlaceholderType} LocatorPlaceholderType
- * @typedef {import('./arpaPortal.types').ArpaPortalConfigType} ArpaPortalConfigType
- * @typedef {import('../arpaNode/arpaNode.types').LocatorType} LocatorType
- * @typedef {import('../arpaElement/arpaElement.types').ArpaElementContentNodeType} ArpaElementContentNodeType
+ * @typedef {import('../arpaNode/arpaNode.types.js').LocatorPlaceholderType} LocatorPlaceholderType
+ * @typedef {import('./arpaPortal.types.js').ArpaPortalConfigType} ArpaPortalConfigType
+ * @typedef {import('../arpaNode/arpaNode.types.js').LocatorType} LocatorType
+ * @typedef {import('../arpaElement/arpaElement.types.js').ArpaElementContentNodeType} ArpaElementContentNodeType
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
 import { observerMixin, dummySignal, dummyListener } from '@arpadroid/tools';
-import { getProp } from '../arpaElement/helper/arpaElementProps.helper';
-import { getArpaElement, getZone } from '../arpaElement/helper/arpaElement.helper';
-import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper';
+import { getProp } from '../arpaElement/helper/arpaElementProps.helper.js';
+import { getArpaElement, getZone } from '../arpaElement/helper/arpaElement.helper.js';
+import { applyTemplateListeners } from '../arpaElement/helper/arpaElementTemplate.helper.js';
 
 export class ArpaPortal extends HTMLElement {
     /** @param {ArpaPortalConfigType} config */

@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./deleteDialog.types').DeleteDialogConfigType} DeleteDialogConfigType
+ * @typedef {import('./deleteDialog.types.js').DeleteDialogConfigType} DeleteDialogConfigType
  */
 import ConfirmDialog from '../confirmDialog/confirmDialog.js';
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';

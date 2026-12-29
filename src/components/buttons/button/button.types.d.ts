@@ -1,5 +1,5 @@
-import { ArpaElementConfigType } from '../../core/arpaElement/arpaElement.types';
-import Button from './button';
+import { ArpaElementConfigType } from '../../core/arpaElement/arpaElement.types.js';
+import Button from './button.js';
 
 export type ButtonConfigType = ArpaElementConfigType & {
     buttonClass?: string;

@@ -1,5 +1,5 @@
 import ArpaElement, { ArpaElementContentNodeType } from '../arpaElement/arpaElement.js';
-import { ArpaElementContentType } from '../arpaElement/arpaElement.types';
+import { ArpaElementContentType } from '../arpaElement/arpaElement.types.js';
 
 export type ArpaNodeAttributesType = Record<string, unknown> | (() => Record<string, unknown>);
 

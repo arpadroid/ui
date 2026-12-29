@@ -1,5 +1,5 @@
 
-import { ConfirmDialogConfigType } from "../confirmDialog/confirmDialog.types";
+import { ConfirmDialogConfigType } from "../confirmDialog/confirmDialog.types.js";
 
 export type DeleteDialogConfigType = ConfirmDialogConfigType & {
     onDelete?: () => void;

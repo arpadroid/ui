@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./darkModeButton.types').DarkModeButtonConfigType} DarkModeButtonConfigType
+ * @typedef {import('./darkModeButton.types.js').DarkModeButtonConfigType} DarkModeButtonConfigType
  */
 import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
 import IconButton from '../iconButton/iconButton.js';

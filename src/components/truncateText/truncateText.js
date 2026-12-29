@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./truncateText.types').TruncateTextConfigType } TruncateTextConfigType
+ * @typedef {import('./truncateText.types.js').TruncateTextConfigType } TruncateTextConfigType
  * @typedef {import('../buttons/button/button.js').default} ArpaButton
  * @typedef {import('../buttons/iconButton/iconButton.js').default} IconButton
  * @typedef {import('../core/arpaZone/arpaZone.js').default} ArpaZone
@@ -11,7 +11,7 @@ const html = String.raw;
 class TruncateText extends ArpaElement {
     /** @type {Node[]} */
     _childNodes = this._childNodes || [];
-    /** @type {import('../core/arpaElement/arpaElement.types').ArpaElementContentNodeType | null} */
+    /** @type {import('../core/arpaElement/arpaElement.types.js').ArpaElementContentNodeType | null} */
     contentNode = this.contentNode;
     /** @type {IconButton | undefined} */
     miniButton;
@@ -325,14 +325,27 @@ class TruncateText extends ArpaElement {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => this.computeClampState(), 200);
         });
-        observer.observe(this.nodes.content, { box: 'border-box' });
+        observer.observe(this);
         this.computeClampState();
     }
 
     async computeClampState() {
         await new Promise(resolve => setTimeout(resolve, 10));
-        const node = this.nodes.content;
-        const isClamped = node.scrollHeight > node.clientHeight;
+        const node = /** @type {HTMLElement} */ (this.nodes.content);
+        const clampedHeight = node.clientHeight;
+        const inlinePadding = node.style.paddingRight;
+        const inlineClamp = node.style.getPropertyValue('-webkit-line-clamp');
+        const inlineStandardClamp = node.style.getPropertyValue('line-clamp');
+
+        node.style.paddingRight = '0';
+        node.style.setProperty('-webkit-line-clamp', 'unset');
+        node.style.setProperty('line-clamp', 'unset');
+        const isClamped = node.scrollHeight > clampedHeight;
+
+        node.style.paddingRight = inlinePadding;
+        node.style.setProperty('-webkit-line-clamp', inlineClamp);
+        node.style.setProperty('line-clamp', inlineStandardClamp);
+
         if (isClamped) {
             this.setAttribute('is-clamped', '');
         } else {

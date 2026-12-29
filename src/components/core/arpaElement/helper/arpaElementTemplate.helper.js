@@ -1,19 +1,19 @@
 /* eslint-disable no-use-before-define */
 /**
- * @typedef {import('../../arpaNode/arpaNode.types').ArpaNodeConfigType} ArpaNodeConfigType
- * @typedef {import('../arpaElement.types').ArpaElementBluePrintType} ArpaElementBluePrintType
- * @typedef {import('../arpaElement.types').ArpaElementListenerPayloadType} ArpaElementListenerPayloadType
- * @typedef {import("../../arpaNode/arpaNode").default} ArpaNode
- * @typedef {import("../../arpaZone/arpaZone").default} ArpaZone
- * @typedef {import("../arpaElement").default} ArpaElement
- * @typedef {import('../arpaElement.types').ArpaElementNodeType} ArpaElementNodeType
- * @typedef {import('../arpaElement.types').ArpaElementContentNodeType} ArpaElementContentNodeType
+ * @typedef {import('../../arpaNode/arpaNode.types.js').ArpaNodeConfigType} ArpaNodeConfigType
+ * @typedef {import('../arpaElement.types.js').ArpaElementBluePrintType} ArpaElementBluePrintType
+ * @typedef {import('../arpaElement.types.js').ArpaElementListenerPayloadType} ArpaElementListenerPayloadType
+ * @typedef {import("../../arpaNode/arpaNode.js").default} ArpaNode
+ * @typedef {import("../../arpaZone/arpaZone.js").default} ArpaZone
+ * @typedef {import("../arpaElement.js").default} ArpaElement
+ * @typedef {import('../arpaElement.types.js').ArpaElementNodeType} ArpaElementNodeType
+ * @typedef {import('../arpaElement.types.js').ArpaElementContentNodeType} ArpaElementContentNodeType
  */
 
 import { attr, getAttributes, listen, getAttributesWithPrefix } from '@arpadroid/tools';
 import { mergeObjects, renderNode, attrString, dashedToCamel } from '@arpadroid/tools';
-import { hasContent } from '../helper/arpaElement.helper';
-import { evaluateProp } from './arpaElementProps.helper';
+import { hasContent } from '../helper/arpaElement.helper.js';
+import { evaluateProp } from './arpaElementProps.helper.js';
 
 //////////////////////////////////
 // #region HTML Parsing
@@ -741,8 +741,8 @@ export function renderTemplate(component, _template, vars = component.getTemplat
  * Sets the template for the element.
  * @template {ArpaElement} T
  * @param {T} element
- * @param {import('../arpaElement.types').ArpaElementTemplateType} template
- * @param {import('../arpaElement.types').ApplyTemplateConfigType} [payload]
+ * @param {import('../arpaElement.types.js').ArpaElementTemplateType} template
+ * @param {import('../arpaElement.types.js').ApplyTemplateConfigType} [payload]
  */
 export async function applyTemplate(element, template, payload = {}) {
     if (template instanceof HTMLTemplateElement) {

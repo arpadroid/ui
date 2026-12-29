@@ -1,9 +1,9 @@
 /**
- * @typedef {import('../../arpaNode/arpaNode.types').ArpaNodeConfigType} ArpaNodeConfigType
- * @typedef {import("../arpaElement").default} ArpaElement
- * @typedef {import("../../arpaPortal/arpaPortal").default} ArpaPortal
- * @typedef {import("../../arpaNode/arpaNode").default} ArpaNode
- * @typedef {import("../../arpaZone/arpaZone").default} ArpaZone
+ * @typedef {import('../../arpaNode/arpaNode.types.js').ArpaNodeConfigType} ArpaNodeConfigType
+ * @typedef {import("../arpaElement.js").default} ArpaElement
+ * @typedef {import("../../arpaPortal/arpaPortal.js").default} ArpaPortal
+ * @typedef {import("../../arpaNode/arpaNode.js").default} ArpaNode
+ * @typedef {import("../../arpaZone/arpaZone.js").default} ArpaZone
  */
 import { camelToDashed, dashedToCamel, getStringBetween } from '@arpadroid/tools';
 import { getArpaElement } from './arpaElement.helper.js';
@@ -215,7 +215,7 @@ export function setAttribute(element, name, value) {
  * Returns a component property's value, either from attributes or config.
  * @param {ArpaElement} element
  * @param {string} name
- * @param {import('../arpaElement.types').ArpaElementContentType} value
+ * @param {import('../arpaElement.types.js').ArpaElementContentType} value
  * @returns {Promise<boolean>}
  */
 export async function setProp(element, name, value) {

@@ -1,4 +1,4 @@
-import { ArpaElementConfigType } from '../core/arpaElement/arpaElement.types';
+import { ArpaElementConfigType } from '../core/arpaElement/arpaElement.types.js';
 import ImageComponent from './image.js';
 
 export type ImageSizeOptionsType =

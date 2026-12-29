@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./iconButton.types').IconButtonConfigType} IconButtonConfigType
+ * @typedef {import('./iconButton.types.js').IconButtonConfigType} IconButtonConfigType
  */
 import { mergeObjects } from '@arpadroid/tools';
 import { defineCustomElement } from '@arpadroid/tools';

@@ -1,10 +1,10 @@
 /**
- * @typedef {import('./button.types').ButtonConfigType} ButtonConfigType
- * @typedef {import('../../tooltip/tooltip').default} Tooltip
- * @typedef {import('../../icon/icon').default} Icon
+ * @typedef {import('./button.types.js').ButtonConfigType} ButtonConfigType
+ * @typedef {import('../../tooltip/tooltip.js').default} Tooltip
+ * @typedef {import('../../icon/icon.js').default} Icon
  */
 import { $attr, defineCustomElement } from '@arpadroid/tools';
-import ArpaElement from '../../core/arpaElement/arpaElement';
+import ArpaElement from '../../core/arpaElement/arpaElement.js';
 
 const html = String.raw;
 class Button extends ArpaElement {

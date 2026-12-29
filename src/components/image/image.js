@@ -1,6 +1,6 @@
 /**
  * @typedef {import('../dropArea/dropArea.js').default } DropArea
- * @typedef {import('../image/image.types').ImageConfigType} ImageConfigType
+ * @typedef {import('../image/image.types.js').ImageConfigType} ImageConfigType
  * @typedef {import('../dialogs/dialog/dialog.js').default} Dialog
  * @typedef {import('../tooltip/tooltip.js').default} Tooltip
  * @typedef {import('../icon/icon.js').default} Icon

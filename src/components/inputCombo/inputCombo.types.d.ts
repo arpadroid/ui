@@ -3,7 +3,7 @@
  */
 
 import { PlaceToolOptionsType } from '@arpadroid/tools';
-import InputCombo from './inputCombo';
+import InputCombo from './inputCombo.js';
 
 export type InputComboConfigType = {
     closeOnBlur?: boolean;

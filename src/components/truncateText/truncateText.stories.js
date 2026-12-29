@@ -245,9 +245,11 @@ export const ClampedTest = {
             }
         );
 
+        const delay = 100;
+
         await step('Clicks on the read more button and shows more text', async () => {
             const readMoreButton = canvas.getByRole('button', { name: /read more/i });
-            await userEvent.click(readMoreButton, { delay: 10 });
+            await userEvent.click(readMoreButton, { delay });
             await waitFor(() => {
                 expect(truncateTextNode).not.toHaveAttribute('is-clamped');
                 expect(canvas.getByText(/read less/i)).toBeInTheDocument();
@@ -257,7 +259,7 @@ export const ClampedTest = {
 
         await step('Clicks on the read less button and shows less text', async () => {
             const readLessButton = canvas.getByRole('button', { name: /read more/i });
-            await userEvent.click(readLessButton, { delay: 10 });
+            await userEvent.click(readLessButton, { delay });
             await waitFor(() => {
                 expect(truncateTextNode).toHaveAttribute('is-clamped');
                 expect(canvas.getByText(/read more/i)).toBeInTheDocument();
@@ -266,7 +268,7 @@ export const ClampedTest = {
         });
 
         await step('Changes size and verifies layout', async () => {
-            await new Promise(resolve => setTimeout(resolve, 20));
+            await new Promise(resolve => setTimeout(resolve, delay));
             const readMoreButton = canvas.getByRole('button', { name: /read more/i });
 
             truncateTextNode.style.maxWidth = '500px';

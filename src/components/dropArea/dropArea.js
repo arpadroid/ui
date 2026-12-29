@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./dropArea.types').DropAreaConfigType} DropAreaConfigType
+ * @typedef {import('./dropArea.types.js').DropAreaConfigType} DropAreaConfigType
  * @typedef {import('@arpadroid/tools').ObserverType} ObserverType
  */
 import { eventContainsFiles, mergeObjects, observerMixin } from '@arpadroid/tools';
