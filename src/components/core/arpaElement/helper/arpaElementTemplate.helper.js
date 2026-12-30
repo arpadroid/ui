@@ -1,4 +1,3 @@
-/* eslint-disable no-use-before-define */
 /**
  * @typedef {import('../../arpaNode/arpaNode.types.js').ArpaNodeConfigType} ArpaNodeConfigType
  * @typedef {import('../arpaElement.types.js').ArpaElementBluePrintType} ArpaElementBluePrintType

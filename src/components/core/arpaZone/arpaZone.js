@@ -173,6 +173,7 @@ class ArpaZone extends HTMLElement {
         }
         return new Promise(resolve => {
             const timeout = setTimeout(() => {
+                // eslint-disable-next-line no-use-before-define
                 observer.disconnect();
                 resolve(this.selectZoneElement(element));
             }, 1000);
