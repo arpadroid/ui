@@ -12,7 +12,7 @@ const html = String.raw;
 
 /** @type {Meta} */
 const IconStory = {
-    title: 'UI/Icon',
+    title: 'UI/Components/Icon',
     component: 'arpa-icon',
     args: { icon: 'sailing' },
     argTypes: {

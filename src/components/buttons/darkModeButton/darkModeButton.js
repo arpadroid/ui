@@ -30,6 +30,7 @@ class DarkModeButton extends IconButton {
      * @param {Event} event
      */
     onClick(event) {
+        this.originalIcon = this.originalIcon || this.getProp('icon');
         super.onClick(event);
         const styleNode = document.getElementById('dark-styles');
         if (!(styleNode instanceof HTMLLinkElement)) {
@@ -42,7 +43,7 @@ class DarkModeButton extends IconButton {
             this.setTooltip(this.getProp('lblLightMode'));
         } else {
             styleNode.disabled = true;
-            this.setIcon(this.getProp('icon'));
+            this.setIcon(this.originalIcon);
             this.setTooltip(this.getProp('lblDarkMode').toString());
         }
     }

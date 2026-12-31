@@ -19,8 +19,18 @@ const TEMPLATE = html`
     <fieldset>
         <legend>
             <h2>Arpa Element</h2>
+
             <p>
-                <i18n-text key="ui.arpaElement.docs.description.component"></i18n-text>
+                ArpaElement is the foundational base class for all custom elements in the Arpadroid framework.
+            </p>
+            <p>
+                It extends <strong>HTMLElement</strong> and provides a rich set of features including declarative templating,
+                content projection via zones, a unified property system among many other features.
+            </p>
+
+            <p>
+                <strong>ArpaElement</strong> is meant to be extended by custom elements. In this example we
+                use a bare ArpaElement and set its template and configuration externally.
             </p>
         </legend>
 
@@ -38,7 +48,7 @@ const TEMPLATE = html`
 
 /** @type {Story} */
 export const ArpaElementRender = {
-    name: 'ArpaElement - Render',
+    name: 'Render',
     render: () => {
         return html`
             <arpa-element
@@ -50,10 +60,6 @@ export const ArpaElementRender = {
                 <template template-type="content"> ${TEMPLATE} </template>
                 ArpaElement content
             </arpa-element>
-
-            <!-- Although we would normally create a class that extends ArpaElement
-            and return a default config from getDefaultConfig, we can also set the
-            config programmatically on the element in the following way. -->
 
             <script>
                 var element = /** @type {ArpaElement} */ (document.getElementById('test-element'));
@@ -92,7 +98,7 @@ export const ArpaElementRender = {
 
 /** @type {Story} */
 export const ArpaElementZones = {
-    name: 'ArpaElement - Zones',
+    name: 'Zones',
     render: () => {
         return html`
             <arpa-element class="testElement test-element-zones">

@@ -6,7 +6,6 @@
 import { expect, waitFor, userEvent, fn } from 'storybook/test';
 import TestElement from './testElement.js';
 import './testComponent.js';
-import { I18n } from '@arpadroid/i18n';
 
 const html = String.raw;
 
@@ -44,8 +43,11 @@ export const TestElementRender = {
         await step('renders the custom template content', async () => {
             await waitFor(() => {
                 expect(canvas.getByRole('heading', { name: /Test element/i })).toBeInTheDocument();
-                const text = I18n.getText('ui.arpaElement.docs.description.component');
-                expect(canvas.getByText(text)).toBeInTheDocument();
+                expect(
+                    canvas.getByText(
+                        'ArpaElement is the foundational base class for all custom elements in the Arpadroid framework.'
+                    )
+                ).toBeInTheDocument();
                 expect(canvas.getByText('Test header')).toBeInTheDocument();
                 expect(canvas.getByText('Zone external')).toBeInTheDocument();
                 expect(canvas.getByText('External wrapper')).toBeInTheDocument();

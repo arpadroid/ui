@@ -21,7 +21,7 @@ const shortText = 'In the vast expanse of the cosmos, stars are born from compre
 
 /** @type {Meta} */
 const TruncateTextStory = {
-    title: 'UI/Truncate Text',
+    title: 'UI/Components/Truncate Text',
     tags: [],
     component: 'truncate-text',
     parameters: {

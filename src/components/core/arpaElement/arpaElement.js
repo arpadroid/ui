@@ -15,8 +15,10 @@ import { I18nTool, I18n } from '@arpadroid/i18n';
 import { hasZone, sanitizeAttributes, hasContent } from './helper/arpaElement.helper.js';
 import { getCallbackProp, getPropWithFallback, setProp } from './helper/arpaElementProps.helper.js';
 import { hasProp, getProp, hasPropWithFallback, getArrayProp } from './helper/arpaElementProps.helper.js';
-import { renderTemplate, getClass, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper.js';
+import { renderTemplate, renderChild, renderChildNode } from './helper/arpaElementTemplate.helper.js';
 import { selectTemplates, spawnNode, computeBlueprint } from './helper/arpaElementTemplate.helper.js';
+import { getClass } from './helper/arpaElementTemplate.helper.js';
+
 import { applyTemplateListeners } from './helper/arpaElementTemplate.helper.js';
 
 const { arpaElementI18n } = I18nTool;
@@ -643,7 +645,8 @@ class ArpaElement extends HTMLElement {
             }
         }
         label = String(label);
-        return getStringBetween(label, '>', '<') || label;
+        const rv = getStringBetween(label, '>', '<') || label;
+        return rv?.includes('<i18n-text ') ? '' : rv;
     }
 
     /**

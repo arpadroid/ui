@@ -72,14 +72,8 @@ import '@arpadroid/ui';
 Load the default theme and icon font CSS:
 
 ```html
-<link
-    rel="stylesheet"
-    href="/node_modules/@arpadroid/ui/dist/themes/default/default.min.css"
-/>
-<link
-    rel="stylesheet"
-    href="/node_modules/@arpadroid/ui/dist/material-symbols/outlined.css"
-/>
+<link rel="stylesheet" href="/node_modules/@arpadroid/ui/dist/themes/default/default.min.css" />
+<link rel="stylesheet" href="/node_modules/@arpadroid/ui/dist/material-symbols/outlined.css" />
 ```
 
 Then use the registered elements declaratively:
@@ -118,17 +112,17 @@ For applications that do not use a bundler, the published bundle can be loaded d
 
 ## Package Surface
 
-| Entry or asset | Purpose |
-| --- | --- |
-| `@arpadroid/ui` | Registers the public elements and exports classes and helpers |
-| `@arpadroid/ui/arpadroid.config` | Arpadroid build configuration for tools that consume UI projects |
-| `dist/@types/types.compiled.d.ts` | TypeScript entry selected by the package `exports` map |
-| `custom-elements.json` | Custom Elements Manifest for editor and tooling integrations |
-| `dist/themes/default/default.min.css` | Default theme, including component styles |
-| `dist/themes/dark/dark.min.css` | Dark theme additions |
-| `dist/themes/mobile/mobile.min.css` | Mobile theme additions |
-| `dist/i18n/en.json` and `dist/i18n/es.json` | Component locale assets |
-| `dist/material-symbols/` | Material Symbols CSS and font files |
+| Entry or asset                              | Purpose                                                          |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| `@arpadroid/ui`                             | Registers the public elements and exports classes and helpers    |
+| `@arpadroid/ui/arpadroid.config`            | Arpadroid build configuration for tools that consume UI projects |
+| `dist/@types/types.compiled.d.ts`           | TypeScript entry selected by the package `exports` map           |
+| `custom-elements.json`                      | Custom Elements Manifest for editor and tooling integrations     |
+| `dist/themes/default/default.min.css`       | Default theme, including component styles                        |
+| `dist/themes/dark/dark.min.css`             | Dark theme additions                                             |
+| `dist/themes/mobile/mobile.min.css`         | Mobile theme additions                                           |
+| `dist/i18n/en.json` and `dist/i18n/es.json` | Component locale assets                                          |
+| `dist/material-symbols/`                    | Material Symbols CSS and font files                              |
 
 The package is ESM-only (`"type": "module"`). It intentionally has no CommonJS entry and no command-line interface.
 
@@ -235,11 +229,11 @@ The `name` is still required by the inherited node behavior. `ArpaFragment` regi
 
 The portal uses the following attributes:
 
-| Attribute | Behavior |
-| --- | --- |
-| `name` | Selects all document elements whose `portal` attribute has the same value |
-| `min-width` | Activates the portal at or above the numeric viewport width |
-| `max-width` | Activates the portal at or below the numeric viewport width |
+| Attribute   | Behavior                                                                  |
+| ----------- | ------------------------------------------------------------------------- |
+| `name`      | Selects all document elements whose `portal` attribute has the same value |
+| `min-width` | Activates the portal at or above the numeric viewport width               |
+| `max-width` | Activates the portal at or below the numeric viewport width               |
 
 At least one of `min-width` or `max-width` is required. They are combined into one `matchMedia` query. When the query matches, the portal:
 
@@ -263,17 +257,7 @@ import { defineCustomElement } from '@arpadroid/tools';
 class StatusPanel extends ArpaElement {
     getDefaultConfig() {
         return super.getDefaultConfig({
-            className: 'statusPanel',
-            nodesConfig: {
-                content: {
-                    tag: 'div',
-                    attr: { class: 'statusPanel__content', zone: 'content' }
-                },
-                actions: {
-                    tag: 'div',
-                    attr: { class: 'statusPanel__actions', zone: 'actions' }
-                }
-            }
+            className: 'statusPanel'
         });
     }
 
@@ -321,29 +305,29 @@ If a named target is not present, the zone remains unresolved and can be observe
 
 Importing the root entry registers these public element tags:
 
-| Export | Custom element | Role |
-| --- | --- | --- |
-| `ArpaElement` | `arpa-element` | Shared base element and generic element |
-| `ArpaNode` | `arpa-node` | Named render node declaration |
-| `ArpaZone` | `arpa-zone` | Author-content projection |
-| `ArpaFragment` | `arpa-frag` | Fragment helper |
-| `ArpaPortal` | `arpa-portal` | Alternate content container |
-| `Button` | `arpa-button` | Standard action button |
-| `IconButton` | `icon-button` | Compact icon action |
-| `DarkModeButton` | `dark-mode-button` | Dark-mode control |
-| `Icon` | `arpa-icon` | Material Symbol renderer |
-| `Image` | `arpa-image` | Responsive/lazy image component |
-| `TruncateText` | `truncate-text` | Expandable or constrained text |
-| `Tooltip` | `arpa-tooltip` | Tooltip content |
-| `DropArea` | `drop-area` | Drag-and-drop/file target |
-| `Pager` | `arpa-pager` | Pagination controls |
-| `Dialog` | `arpa-dialog` | Base dialog |
-| `Dialogs` | `arpa-dialogs` | Dialog collection/manager |
-| `ConfirmDialog` | `confirm-dialog` | Confirmation dialog |
-| `DeleteDialog` | `delete-dialog` | Delete confirmation dialog |
-| `CircularSpinner` | `circular-spinner` | Indeterminate circular indicator |
-| `CircularProgress` | `circular-progress` | Circular progress indicator |
-| `LinearProgress` | `linear-progress` | Linear progress indicator |
+| Export             | Custom element      | Role                                    |
+| ------------------ | ------------------- | --------------------------------------- |
+| `ArpaElement`      | `arpa-element`      | Shared base element and generic element |
+| `ArpaNode`         | `arpa-node`         | Named render node declaration           |
+| `ArpaZone`         | `arpa-zone`         | Author-content projection               |
+| `ArpaFragment`     | `arpa-frag`         | Fragment helper                         |
+| `ArpaPortal`       | `arpa-portal`       | Alternate content container             |
+| `Button`           | `arpa-button`       | Standard action button                  |
+| `IconButton`       | `icon-button`       | Compact icon action                     |
+| `DarkModeButton`   | `dark-mode-button`  | Dark-mode control                       |
+| `Icon`             | `arpa-icon`         | Material Symbol renderer                |
+| `Image`            | `arpa-image`        | Responsive/lazy image component         |
+| `TruncateText`     | `truncate-text`     | Expandable or constrained text          |
+| `Tooltip`          | `arpa-tooltip`      | Tooltip content                         |
+| `DropArea`         | `drop-area`         | Drag-and-drop/file target               |
+| `Pager`            | `arpa-pager`        | Pagination controls                     |
+| `Dialog`           | `arpa-dialog`       | Base dialog                             |
+| `Dialogs`          | `arpa-dialogs`      | Dialog collection/manager               |
+| `ConfirmDialog`    | `confirm-dialog`    | Confirmation dialog                     |
+| `DeleteDialog`     | `delete-dialog`     | Delete confirmation dialog              |
+| `CircularSpinner`  | `circular-spinner`  | Indeterminate circular indicator        |
+| `CircularProgress` | `circular-progress` | Circular progress indicator             |
+| `LinearProgress`   | `linear-progress`   | Linear progress indicator               |
 
 `InputCombo` is also exported as a JavaScript class. It is not registered as a standalone custom element by this package.
 
@@ -366,10 +350,7 @@ Component style files use the component's folder and the generated theme name, f
 Material Symbols can be loaded from the copied package assets or directly from the runtime dependency:
 
 ```html
-<link
-    rel="stylesheet"
-    href="/node_modules/@arpadroid/ui/dist/material-symbols/outlined.css"
-/>
+<link rel="stylesheet" href="/node_modules/@arpadroid/ui/dist/material-symbols/outlined.css" />
 ```
 
 Rounded and sharp font variants are included as `rounded.css` and `sharp.css` under the same directory.
@@ -392,13 +373,7 @@ Use `@arpadroid/i18n` to configure locale paths, available locales, and initiali
 The package's `exports` map selects `dist/@types/types.compiled.d.ts` for TypeScript consumers.
 
 ```typescript
-import {
-    ArpaElement,
-    Button,
-    Dialog,
-    ArpaElementConfigType,
-    ButtonConfigType
-} from '@arpadroid/ui';
+import { ArpaElement, Button, Dialog, ArpaElementConfigType, ButtonConfigType } from '@arpadroid/ui';
 
 const config: ArpaElementConfigType = {
     className: 'statusPanel',

@@ -2,7 +2,7 @@
     "arpaElement": {
         "docs": {
             "description": {
-                "component": "ArpaElement is the foundational base class for all custom elements in the Arpadroid framework. It extends HTMLElement and provides a rich set of features including declarative templating, content projection via zones, a unified property system, structured child element management, internationalization support, and a well-defined lifecycle with numerous hooks for subclass customization.",
+                "component": "<p>ArpaElement is the foundational base class for all custom elements in the Arpadroid framework.</p> <p>It extends HTMLElement and provides a rich set of features including declarative templating, content projection via zones, a unified property system, structured child element management, internationalization support, and a well-defined lifecycle with numerous hooks for subclass customization.</p>",
                 "purpose": "ArpaElement eliminates the boilerplate typically required when building web components. It standardizes how custom elements are configured, rendered, updated, and destroyed, allowing developers to focus on component-specific logic rather than repetitive setup. It serves as the single inheritance point for every Arpadroid component."
             },
             "configuration": {

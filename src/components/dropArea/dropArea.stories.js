@@ -10,7 +10,8 @@ import { defaultParams, testParams } from '@arpadroid/module/storybook/helper';
 
 /** @type {Meta} */
 const DropAreaStory = {
-    title: 'UI/Drop Area',
+    id: 'ui-drop-area',
+    title: 'UI/Components/Drop Area',
     tags: [],
     component: 'drop-area',
     parameters: {

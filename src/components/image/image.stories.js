@@ -11,7 +11,7 @@ const html = String.raw;
 
 /** @type {Meta} */
 const ImageStory = {
-    title: 'UI/Image',
+    title: 'UI/Components/Image',
     tags: [],
     component: 'arpa-image'
 };

@@ -11,7 +11,7 @@ import { waitFor, userEvent, expect, fireEvent } from 'storybook/test';
 const html = String.raw;
 /** @type {Meta} */
 const PagerStory = {
-    title: 'UI/Pager',
+    title: 'UI/Components/Pager',
     tags: [],
     args: {
         className: 'pager',

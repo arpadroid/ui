@@ -15,7 +15,7 @@ const content =
 
 /** @type {Meta} */
 const TooltipStory = {
-    title: 'UI/Tooltip',
+    title: 'UI/Components/Tooltip',
     tags: [],
     component: 'arpa-tooltip',
     render: args => html` <arpa-tooltip ${attrString(args)}>${content}</arpa-tooltip> `

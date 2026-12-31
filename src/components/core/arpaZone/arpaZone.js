@@ -118,7 +118,9 @@ class ArpaZone extends HTMLElement {
         let zoneElement = this.selectZoneElement() || (await this.findZoneElement());
         if (zoneElement) {
             const constructor = customElements.get(zoneElement.localName);
-            if (constructor && !(zoneElement instanceof constructor)) customElements.upgrade(zoneElement);
+            if (constructor && !(zoneElement instanceof constructor)) {
+                customElements.upgrade(zoneElement);
+            }
             'promise' in zoneElement && (await zoneElement.promise);
             const target = await this.getZoneTarget(zoneElement);
             if (target) {
