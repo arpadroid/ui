@@ -23,6 +23,8 @@ class ConfirmDialog extends Dialog {
                 role: 'alertdialog',
                 size: 'small'
             },
+            lblConfirm: this.i18n('lblConfirm'),
+            lblCancel: this.i18n('lblCancel'),
             cancelIcon: 'cancel',
             canClose: false,
             confirmIcon: 'check_circle',
