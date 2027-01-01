@@ -8,7 +8,8 @@
 
 > Browser-focused web components built around a shared `ArpaElement` base class. The package provides a root ESM bundle, TypeScript declarations, named element classes, content zones, composable render nodes, CSS themes, locale assets, Material Symbols, and a custom-elements manifest.
 
-## Table of Contents
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
 
 - [Scope](#scope)
 - [Requirements](#requirements)
@@ -28,6 +29,8 @@
 - [Development](#development)
 - [Contributing](#contributing)
 - [License](#license)
+
+</details>
 
 ## Scope
 
