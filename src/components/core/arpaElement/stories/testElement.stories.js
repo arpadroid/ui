@@ -11,7 +11,7 @@ const html = String.raw;
 
 /** @type {Meta} */
 const TestElementStory = {
-    title: 'UI/Core/TestElement',
+    title: 'UI/Core/ArpaElement/TestElement',
     component: 'test-element',
     render: () => {
         return html`<test-element class="custom-template">

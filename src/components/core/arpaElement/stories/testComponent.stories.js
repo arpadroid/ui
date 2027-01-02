@@ -12,7 +12,7 @@ const html = String.raw;
 
 /** @type {Meta} */
 const TestElementStory = {
-    title: 'UI/Core/TestComponent',
+    title: 'UI/Core/ArpaElement/TestComponent',
     component: 'test-component'
 };
 
